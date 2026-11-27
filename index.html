@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Oposición TCAE - Servicio Canario de la Salud (300 Preguntas)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              300: '#7cc8fb',
+              400: '#36adf6',
+              500: '#0c93e7',
+              600: '#0074c5',
+              700: '#015ca0',
+              800: '#064f84',
+              900: '#0b426e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+    }
+    /* Scrollbar limpio */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .option-card {
+      transition: all 0.16s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.995);
+    }
+
+    /* ---------- Mejoras de interfaz ---------- */
+    body {
+      background-color: #eef3f9;
+      background-image:
+        radial-gradient(900px 400px at 10% -5%, rgba(54,173,246,.16), transparent 60%),
+        radial-gradient(800px 400px at 100% 0%, rgba(16,185,129,.10), transparent 60%);
+      background-attachment: fixed;
+    }
+    .shadow-xs { box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 4px 14px rgba(15,23,42,.05); }
+    header { backdrop-filter: blur(10px); background-color: rgba(255,255,255,.88) !important; }
+    section > div.bg-white, section .bg-white.rounded-2xl { border-radius: 1.25rem; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+    #view-setup, #view-quiz, #view-results { animation: fadeUp .35s ease both; }
+    #login-screen > div { animation: pop .35s ease both; }
+    .animate-fade-in { animation: pop .2s ease both; }
+    .option-card { box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .option-card:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,116,197,.12); }
+    .option-card:active { transform: scale(.995); }
+    button:not(:disabled), label.cursor-pointer { transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+    button:not(:disabled):not(.option-card):hover { transform: translateY(-1px); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    #q-text { line-height: 1.45; letter-spacing: -0.01em; }
+    #quiz-progress-bar { box-shadow: 0 0 10px rgba(12,147,231,.35); }
+    #res-grade { font-size: 2.75rem; line-height: 1; letter-spacing: -0.02em; }
+    input:focus, select:focus { box-shadow: 0 0 0 4px rgba(12,147,231,.15); }
+    footer { background: transparent !important; border-color: transparent !important; }
+    @media (max-width: 640px) { .option-card:hover { transform: none; } }
+
+    /* Optimización móvil: lectura, controles táctiles y uso del espacio */
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+    button, select, input { touch-action: manipulation; }
+    @media (max-width: 640px) {
+      main { padding-left: 12px !important; padding-right: 12px !important; padding-top: 16px !important; }
+      header > div { min-height: 60px; height: auto !important; padding-top: 8px; padding-bottom: 8px; gap: 8px; }
+      header h1 { font-size: 14px; }
+      #login-screen { padding: 14px; }
+      #login-screen > div { padding: 22px; border-radius: 22px; }
+      #view-setup > div:first-child { padding: 22px 18px; border-radius: 18px; }
+      #view-setup h2 { font-size: 25px; line-height: 1.15; }
+      #view-setup .bg-white.rounded-2xl { padding: 16px !important; }
+      #view-setup .grid.grid-cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #view-quiz > .bg-white:first-child { padding: 12px; }
+      #view-quiz > .bg-white:first-child > div:first-child { align-items: flex-start; }
+      #view-quiz > .bg-white:first-child > div:first-child > div:last-child {
+        width: 100%; display: grid; grid-template-columns: auto auto minmax(0, 1fr);
+        gap: 8px; align-items: center;
+      }
+      #view-quiz > .bg-white:first-child button { min-height: 42px; justify-content: center; }
+      #view-quiz > .grid { gap: 14px; }
+      #view-quiz .lg\\:col-span-8 { padding: 17px 14px !important; border-radius: 18px; }
+      #q-text { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+      #q-options { gap: 10px; }
+      .option-card { min-height: 54px; padding: 13px !important; align-items: flex-start; }
+      .option-card > span { line-height: 1.45; }
+      #study-feedback { line-height: 1.5; }
+      #btn-prev, #btn-next { min-height: 46px; padding-left: 12px; padding-right: 12px; }
+      #btn-clear-answer { padding: 10px 6px; }
+      #nav-grid-panel { position: static !important; padding: 14px !important; margin-bottom: 4px; }
+      #nav-grid-container { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; max-height: 230px; }
+      #nav-grid-container button { min-height: 38px; }
+      #view-results > .bg-white { padding: 17px !important; }
+      #res-grade { font-size: 2.4rem; }
+      #view-results .review-filter { padding: 9px 10px; white-space: nowrap; }
+      #view-results .inline-flex.p-1 { max-width: 100%; overflow-x: auto; }
+      #review-list { overflow-wrap: anywhere; }
+      #toast { left: 12px; right: 12px; bottom: 12px; }
+      #toast > div { justify-content: center; }
+      footer { padding: 16px 0; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      #view-quiz > .bg-white:first-child > div:first-child > div:last-child {
+        grid-template-columns: 1fr 1fr;
+      }
+      #view-quiz > .bg-white:first-child > div:first-child > div:last-child button:last-child {
+        grid-column: 1 / -1;
+      }
+      #nav-grid-container { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-clinical-200 selection:text-clinical-900">
+
+  <!-- PANTALLA DE ACCESO -->
+  <div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-clinical-800 via-clinical-700 to-clinical-600 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-clinical-600 to-clinical-800 flex items-center justify-center text-white shadow-md">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">Oposición TCAE · SCS</h2>
+        <p class="text-sm text-slate-500">Introduce tus datos para entrar</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="login-user" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nombre</label>
+          <input id="login-user" type="text" autocomplete="username" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium text-slate-800 focus:border-clinical-600 focus:outline-none focus:ring-2 focus:ring-clinical-500/20" />
+        </div>
+        <div>
+          <label for="login-pass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Contraseña</label>
+          <input id="login-pass" type="password" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium text-slate-800 focus:border-clinical-600 focus:outline-none focus:ring-2 focus:ring-clinical-500/20" />
+        </div>
+        <p id="login-error" class="hidden text-sm font-semibold text-rose-600">Nombre o contraseña incorrectos</p>
+        <button id="login-btn" type="button" class="w-full px-5 py-3.5 rounded-xl bg-clinical-600 hover:bg-clinical-700 text-white font-bold text-sm shadow-md transition">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="confirmReturnHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-clinical-600 to-clinical-800 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Oposición TCAE · SCS</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Repertorio Definitivo Oficial (300 preguntas)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="header-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-clinical-50 text-clinical-700 border border-clinical-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          300 Preguntas Cargadas
+        </span>
+        <button id="btn-home-top" onclick="confirmReturnHome()" class="hidden text-xs sm:text-sm font-medium text-slate-600 hover:text-clinical-700 bg-slate-100 hover:bg-clinical-50 px-3 py-2 rounded-xl transition">
+          Inicio
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES / MODAL PERSONALIZADO (SIN ALERT/CONFIRM) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 animate-fade-in">
+      <div class="flex items-start gap-3">
+        <div id="modal-icon" class="w-10 h-10 rounded-xl bg-clinical-100 text-clinical-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900">Confirmar acción</h3>
+          <p id="modal-message" class="text-sm text-slate-600 mt-1 leading-relaxed">¿Estás seguro?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="modal-cancel" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Cancelar
+        </button>
+        <button id="modal-confirm" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-clinical-600 hover:bg-clinical-700 shadow-sm transition">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE AVISO RÁPIDO -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-text">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==========================================
+         PANTALLA 1: CONFIGURACIÓN DEL TEST
+    =========================================== -->
+    <section id="view-setup" class="space-y-6">
+      <!-- Banner de bienvenida -->
+      <div class="bg-gradient-to-r from-clinical-800 via-clinical-700 to-clinical-600 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-3">
+            Servicio Canario de la Salud · Auxiliar de Enfermería
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Entrenador Oficial de Oposición</h2>
+          <p class="text-clinical-100 text-sm sm:text-base mt-2 leading-relaxed">
+            Practica con las <strong>300 preguntas definitivas</strong> del proceso selectivo. Configura tests aleatorios o por bloques temáticos.
+          </p>
+        </div>
+        <div class="hidden lg:flex items-center justify-center absolute right-8 top-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-white/10">
+          <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tarjeta informativa -->
+      <div class="grid grid-cols-1 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Batería Oficial</p>
+            <p class="text-2xl font-extrabold text-slate-800 mt-1">300 <span class="text-sm font-normal text-slate-500">preguntas</span></p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-clinical-50 text-clinical-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Formulario de configuración -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8 space-y-7">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Configura tu sesión de estudio</h3>
+          <p class="text-sm text-slate-500 mt-0.5">Personaliza el modo de corrección, el número de preguntas y el criterio de selección.</p>
+        </div>
+
+        <!-- 1. Modo de Examen -->
+        <div class="space-y-3">
+          <label class="block text-sm font-bold text-slate-800">1. Modo de Examen</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="relative flex items-start p-4 rounded-2xl border-2 cursor-pointer transition border-clinical-600 bg-clinical-50/40" id="card-mode-study">
+              <input type="radio" name="examMode" value="study" class="sr-only" onchange="updateSetupUI()" />
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Modo Estudio (Corrección inmediata)</span>
+                  <span class="block text-xs text-slate-600 mt-1 leading-relaxed">
+                    Al pulsar una respuesta verás al instante si has acertado (verde) o fallado (rojo). Ideal para memorizar.
+                  </span>
+                </div>
+              </div>
+            </label>
+
+            <label class="relative flex items-start p-4 rounded-2xl border-2 cursor-pointer transition border-clinical-600 bg-clinical-50/40" id="card-mode-exam">
+              <input type="radio" name="examMode" value="exam" checked class="sr-only" onchange="updateSetupUI()" />
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-clinical-100 text-clinical-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Modo Simulacro de Examen</span>
+                  <span class="block text-xs text-slate-600 mt-1 leading-relaxed">
+                    No muestra los resultados hasta que pulses "Corregir Examen". Incluye cronómetro y nota sobre 10.
+                  </span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. Origen y Orden de Preguntas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-slate-800">2. Selección y Orden</label>
+            <select id="select-order" onchange="updateSetupUI()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:border-clinical-600 focus:outline-none focus:ring-2 focus:ring-clinical-500/20">
+              <option value="random">Aleatorio (Todas las 300 preguntas barajadas)</option>
+              <option value="sequential">Secuencial (En orden oficial del 1 al 300)</option>
+              <option value="range-1-100">Bloque 1: Preguntas 1 a 100 (Secuencial)</option>
+              <option value="range-101-200">Bloque 2: Preguntas 101 a 200 (Secuencial)</option>
+              <option value="range-201-300">Bloque 3: Preguntas 201 a 300 (Secuencial)</option>
+              <option value="range-random-1-100">Bloque 1: Preguntas 1 a 100 (Aleatorias)</option>
+              <option value="range-random-101-200">Bloque 2: Preguntas 101 a 200 (Aleatorias)</option>
+              <option value="range-random-201-300">Bloque 3: Preguntas 201 a 300 (Aleatorias)</option>
+            </select>
+          </div>
+
+          <!-- 3. Cantidad de preguntas -->
+          <div class="space-y-3" id="container-count">
+            <label class="block text-sm font-bold text-slate-800">3. Número de Preguntas del Test</label>
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" data-count="10" onclick="selectQuestionCount(10)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">10</button>
+              <button type="button" data-count="25" onclick="selectQuestionCount(25)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">25</button>
+              <button type="button" data-count="50" onclick="selectQuestionCount(50)" class="count-btn py-3 rounded-xl text-sm font-bold border-2 border-clinical-600 bg-clinical-50 text-clinical-700 transition">50</button>
+              <button type="button" data-count="100" onclick="selectQuestionCount(100)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">100</button>
+              <button type="button" data-count="300" onclick="selectQuestionCount(300)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">300</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opciones adicionales -->
+        <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4">
+
+          <button onclick="startTest()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-clinical-600 hover:bg-clinical-700 text-white font-bold text-sm sm:text-base shadow-md shadow-clinical-600/20 transition cursor-pointer">
+            <span>Comenzar Test Ahora</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 2: REALIZACIÓN DEL TEST
+    =========================================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Barra superior de progreso y estado -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="quiz-mode-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              Modo Estudio
+            </span>
+            <span class="text-sm font-semibold text-slate-700">
+              Pregunta <span id="quiz-current-idx" class="text-clinical-700 font-extrabold">1</span> de <span id="quiz-total-idx">25</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Cronómetro -->
+            <div id="quiz-timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-mono font-bold">
+              <svg class="w-4 h-4 text-clinical-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="quiz-timer">00:00</span>
+            </div>
+            <!-- Botón finalizar -->
+            <button onclick="confirmFinishQuiz()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+              Corregir Examen
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-clinical-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- Layout de 2 columnas: Tarjeta Pregunta + Panel Navegación Rápida -->
+      <div>
+        <!-- Pregunta y Opciones -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-8 space-y-6">
+          <!-- Metadatos de la pregunta -->
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">
+              Pregunta <span id="q-test-num">1</span>
+            </span>
+
+          </div>
+
+          <!-- Enunciado -->
+          <div>
+            <h2 id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              Cargando enunciado...
+            </h2>
+          </div>
+
+          <!-- Opciones A, B, C, D -->
+          <div id="q-options" class="space-y-3">
+            <!-- Generado dinámicamente por JS -->
+          </div>
+
+          <!-- Feedback inmediato en modo estudio -->
+          <div id="study-feedback" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+
+          <!-- Botonera inferior de navegación -->
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm disabled:opacity-40 disabled:pointer-events-none transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Anterior</span>
+            </button>
+            <button id="btn-next" onclick="nextQuestion()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-clinical-600 hover:bg-clinical-700 text-white font-bold text-sm shadow-sm transition">
+              <span id="btn-next-label">Siguiente</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 3: RESULTADOS Y ESTADÍSTICAS
+    =========================================== -->
+    <section id="view-results" class="hidden space-y-6">
+      <!-- Cabecera de nota y resumen -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div>
+            <span id="res-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 mb-2">
+              Resultado del Examen
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Resumen de Calificación</h2>
+            <p id="res-subtitle" class="text-sm text-slate-500 mt-1">Tiempo empleado: 04m 12s · Modalidad Simulacro</p>
+          </div>
+
+          <!-- Nota sobre 10 -->
+          <div class="flex items-center gap-4 bg-slate-50 px-6 py-4 rounded-2xl border border-slate-200/80">
+            <div class="text-right">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Nota Final (sobre 10)</span>
+              <span id="res-grade" class="text-3xl sm:text-4xl font-extrabold text-clinical-700">8.50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desglose numérico -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+            <span class="text-xs font-bold uppercase text-emerald-700">Aciertos</span>
+            <p id="res-correct" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/70">
+            <span class="text-xs font-bold uppercase text-rose-700">Fallos</span>
+            <p id="res-wrong" class="text-2xl font-extrabold text-rose-800 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200">
+            <span class="text-xs font-bold uppercase text-slate-600">En Blanco</span>
+            <p id="res-blank" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-clinical-50/70 border border-clinical-200/70">
+            <span class="text-xs font-bold uppercase text-clinical-700">Total Preguntas</span>
+            <p id="res-total" class="text-2xl font-extrabold text-clinical-800 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Selector de cálculo de penalización en resultados -->
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+
+          <div class="flex flex-wrap gap-2.5 w-full sm:w-auto sm:ml-auto">
+            <button onclick="returnToSetup()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-clinical-600 hover:bg-clinical-700 text-white text-sm font-bold shadow-xs transition">
+              <span>Nuevo Test</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revisión detallada de preguntas -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Revisión Detallada de Preguntas</h3>
+            <p class="text-xs text-slate-500 mt-1">Pulsa la opción que debe ser la correcta para actualizar la clave y recalcular tu resultado.</p>
+          </div>
+
+          <!-- Filtros de revisión -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 self-start">
+            <button onclick="filterReview('all')" id="filter-all" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition">
+              Todas
+            </button>
+            <button onclick="filterReview('correct')" id="filter-correct" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              Correctas
+            </button>
+            <button onclick="filterReview('wrong')" id="filter-wrong" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              Falladas
+            </button>
+            <button onclick="filterReview('blank')" id="filter-blank" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              En Blanco
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Tarjetas de revisión generadas por JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Repertorio Definitivo de Preguntas · Categoría Auxiliar de Enfermería (Servicio Canario de la Salud)</p>
+      <p>300 Preguntas Oficiales Verificadas</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * BASE DE DATOS COMPLETA: 300 PREGUNTAS OFICIALES DEL REPERTORIO DEFINITIVO
+     * CATEGORÍA: AUXILIAR DE ENFERMERÍA (LABORAL) - SERVICIO CANARIO DE LA SALUD
+     */
+    const QUESTIONS_DB = [
+      { id: 1, q: "¿Cuál es la Ley de Prevención de Riesgos Laborales?", options: { A: "Ley 31/1995, de 6 de noviembre.", B: "Ley 13/1995, de 8 de noviembre.", C: "Ley 31/1995, de 8 de noviembre.", D: "Ley 31/1996, de 6 noviembre." }, ans: "C" },
+      { id: 2, q: "¿Qué artículo de la Constitución Española configura el soporte básico en que se asienta la Ley de Prevención de Riesgos Laborales?", options: { A: "Artículo 40.2.", B: "Artículo 43.1.", C: "Artículo 42.1.", D: "Artículo 41.2." }, ans: "A" },
+      { id: 3, q: "En relación al artículo 40.2 de la Constitución Española, señala la afirmación correcta:", options: { A: "Encomienda a los poderes públicos velar por la seguridad e higiene en el trabajo.", B: "Este mandato conlleva la necesidad de desarrollar una política de protección de la salud de los trabajadores.", C: "Encuentra en la Ley de Prevención de Riesgos Laborales su pilar fundamental.", D: "Todas las respuestas son correctas." }, ans: "D" },
+      { id: 4, q: "Señala cuál es una de las principales novedades de la Ley 31/1995 de Prevención de Riesgos Laborales:", options: { A: "Solamente posee carácter de legislación laboral.", B: "Se aplicará también en el ámbito de las Administraciones públicas.", C: "No constituye norma básica del régimen estatutario de los funcionarios públicos.", D: "Solamente se aplicará en el ámbito de las Administraciones privadas." }, ans: "B" },
+      { id: 5, q: "Señala qué capítulo de la Ley 31/1995 de Prevención de Riesgos Laborales regula el conjunto de derechos y obligaciones:", options: { A: "Capítulo I.", B: "Capítulo V.", C: "Capítulo III.", D: "Capítulo II." }, ans: "C" },
+      { id: 6, q: "Señala qué capítulo de la Ley 31/1995 de Prevención de Riesgos Laborales regula los derechos de consulta y participación de los trabajadores:", options: { A: "Capítulo V.", B: "Capítulo I.", C: "Capítulo II.", D: "Capítulo IV." }, ans: "A" },
+      { id: 7, q: "En relación a los derechos de consulta y participación de los trabajadores, según la Ley 31/1995 de Prevención de Riesgos Laborales, señala la respuesta INCORRECTA:", options: { A: "La Ley atribuye a los Delegados de Prevención el ejercicio de las funciones especializadas en materia de prevención de riesgos en el trabajo.", B: "Dichos derechos tienen que ver con las cuestiones que afectan a la seguridad y salud en el trabajo.", C: "Junto a ello, el Comité de Seguridad y Salud, se configura como el órgano de encuentro entre representantes y empresario.", D: "Todas son incorrectas." }, ans: "D" },
+      { id: 8, q: "Señale qué artículos comprenden el Capítulo III de Derechos y Obligaciones de la Ley 31/1995 de Prevención de Riesgos Laborales:", options: { A: "Del artículo 14 al artículo 29.", B: "Del artículo 13 al artículo 29.", C: "Del artículo 14 al artículo 28.", D: "Del artículo 31 al artículo 40." }, ans: "A" },
+      { id: 9, q: "Señale qué artículos comprenden el Capítulo V de derechos de consulta y participación de los trabajadores de la Ley 31/1995 de Prevención de Riesgos Laborales:", options: { A: "Del artículo 14 al artículo 29.", B: "Del artículo 13 al artículo 29.", C: "Del artículo 31 al artículo 40.", D: "Del artículo 33 al artículo 40." }, ans: "D" },
+      { id: 10, q: "En relación con el artículo 14. Derecho a la protección frente a los riesgos laborales, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción INCORRECTA:", options: { A: "Los trabajadores tienen derecho a una protección eficaz en materia de seguridad y salud en el trabajo.", B: "En cumplimiento del deber de protección, el empresario deberá garantizar la seguridad y la salud de los trabajadores a su servicio en todos los aspectos relacionados con el trabajo.", C: "El coste de las medidas relativas a la seguridad y la salud en el trabajo deberá recaer sobre los trabajadores en algunos supuestos.", D: "El empresario deberá cumplir las obligaciones establecidas en la normativa sobre prevención de riesgos laborales." }, ans: "C" },
+      { id: 11, q: "Artículo 26. Protección de la maternidad, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción INCORRECTA:", options: { A: "La evaluación de los riesgos deberá comprender la determinación de la naturaleza, el grado y la duración de la exposición de las trabajadoras en situación de embarazo o parto reciente a agentes, procedimientos o condiciones de trabajo que puedan influir negativamente.", B: "Cuando la adaptación de las condiciones o del tiempo de trabajo no resultase posible o, a pesar de tal adaptación, las condiciones de un puesto de trabajo pudieran influir negativamente, ésta deberá desempeñar un puesto de trabajo o función diferente y compatible con su estado.", C: "Si dicho cambio de puesto no resultara técnica u objetivamente posible, podrá declararse el paso de la trabajadora afectada a la situación de suspensión definitiva del contrato por riesgo durante el embarazo.", D: "Las trabajadoras embarazadas tendrán derecho a ausentarse del trabajo, con derecho a remuneración, para la realización de exámenes prenatales y técnicas de preparación al parto, previo aviso." }, ans: "C" },
+      { id: 12, q: "Artículo 29. Obligaciones de los trabajadores en materia de prevención de riesgos, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción CORRECTA:", options: { A: "Los trabajadores deberán utilizar correctamente los medios y equipos de protección facilitados por el empresario, de acuerdo con las instrucciones recibidas de éste.", B: "Los trabajadores deberán cooperar con el empresario para que éste pueda garantizar unas condiciones de trabajo que sean seguras y no entrañen riesgos para la seguridad y la salud de los trabajadores.", C: "El incumplimiento por los trabajadores de las obligaciones en materia de prevención de riesgos a que se refieren los apartados anteriores tendrá la consideración de incumplimiento laboral.", D: "Todas las respuestas son correctas." }, ans: "D" },
+      { id: 13, q: "Artículo 33. Consulta de los trabajadores, de la Ley 31/1995 de Prevención de Riesgos Laborales. El empresario deberá consultar a los trabajadores, con la debida antelación, la adopción de las decisiones relativas a: Señale la opción CORRECTA:", options: { A: "La designación de los trabajadores encargados de las medidas de emergencia.", B: "El proyecto y la organización de la formación en materia de promoción de riesgos.", C: "La planificación y la organización del trabajo en la empresa y la introducción de nuevas tecnologías, en todo lo relacionado con las consecuencias que éstas pudieran tener en la comodidad de los trabajadores y el empresario.", D: "Todas las respuestas son correctas." }, ans: "A" },
+      { id: 14, q: "Los equipos de Atención Primaria de Salud:", options: { A: "Son un grupo de profesionales que realizan diversas funciones, con una metodología compartida y dirigida a un objetivo común.", B: "Tienen como objetivo principal la atención de los enfermos desde una perspectiva multidisciplinar y comunitaria.", C: "También tienen en cuenta aspectos sociales, económicos y culturales.", D: "Todas son correctas." }, ans: "D" },
+      { id: 15, q: "¿Qué artículo hace referencia a los Delegados de Prevención en la Ley 31/1995 de Prevención de Riesgos Laborales?", options: { A: "Artículo 36.", B: "Artículo 35.", C: "Artículo 39.", D: "Artículo 37." }, ans: "B" },
+      { id: 16, q: "¿Qué escalas se pueden utilizar para valorar el grado de independencia/dependencia en las AVD Básicas?", options: { A: "Escalas de Lawton y Brody.", B: "Escalas de Katz y Barthel.", C: "Escala Philadelphia Geriatic Centre.", D: "Todas son correctas." }, ans: "B" },
+      { id: 17, q: "Son funciones del Auxiliar de Enfermería en un Hospital;", options: { A: "Acogida y orientación de los enfermos.", B: "Auxiliar directamente al médico en las consultas externas.", C: "Administración de medicamentos por vía parenteral.", D: "Aplicación de tratamientos curativos de carácter no medicamentoso." }, ans: "A" },
+      { id: 18, q: "La estructura funcional en la que se van a desarrollar las actividades propias de la Atención Primaria es:", options: { A: "La zona básica de Salud.", B: "El área de Salud.", C: "El Centro de Salud.", D: "Todas las anteriores son ciertas." }, ans: "C" },
+      { id: 19, q: "Son necesidades en la Pirámide de Maslow...", options: { A: "Necesidades fisiológicas.", B: "Necesidades de seguridad.", C: "Necesidades sociales.", D: "Todas son correctas." }, ans: "D" },
+      { id: 20, q: "La prevención secundaria tiene como objetivo.", options: { A: "Conseguir que cuando la enfermedad o su secuela no puedan ser eliminadas completamente, causen el mínimo de incapacidad.", B: "Evitar los problemas de salud antes de que ocurran.", C: "Potenciar el nivel de salud de toda la población en su vida cotidiana.", D: "Diagnosticar y tratar de forma precoz para limitar el desarrollo de la dolencia y reducir el riesgo de recurrencia y secuelas." }, ans: "D" },
+      { id: 21, q: "En el Modelo de enfermería de Dorothea Orem, de los siguientes sistemas ¿Cuál pertenecería a su Sistema de Enfermería?", options: { A: "Sistemas de Enfermería parcialmente compensadores.", B: "Sistema de enfermería totalmente descompensador.", C: "Sistema de enfermería parcialmente descompensador.", D: "Sistema de enfermería de apoyo laboral." }, ans: "A" },
+      { id: 22, q: "Como norma general, La Zona Básica de Salud abarcará a una población comprendida entre:", options: { A: "Los 2.000 y los 15.000 habitantes.", B: "Los 3.000 y los 20.000 habitantes.", C: "Los 5.000 y los 25.000 habitantes.", D: "Los 10.000 y los 30.000 habitantes." }, ans: "C" },
+      { id: 23, q: "Según la descripción del modelo de Dorothea Orem, presenta su Teoría de enfermería del déficit de autocuidado como una teoría general basándose en otras teorías relacionadas. ¿Cuáles son? Señala la correcta.", options: { A: "Teoría del auto cuidado.", B: "Teoría del déficit del autocuidado.", C: "Teoría de sistemas de enfermería.", D: "Todas son correctas." }, ans: "D" },
+      { id: 24, q: "¿De quién depende funcionalmente el Equipo de Atención Primaria?", options: { A: "De un Coordinador Médico.", B: "Del director Médico del Centro Sanitario.", C: "Del Jefe Sanitario de la Zona.", D: "Del Director Técnico del Distrito Sanitario." }, ans: "A" },
+      { id: 25, q: "¿Cuál de los siguientes enunciados es un objetivo de la Atención Primaria de Salud?", options: { A: "Nuevos servicios.", B: "Educación Sanitaria de la población.", C: "Nuevos centros de Atención Primaria.", D: "Rehabilitación." }, ans: "B" },
+      { id: 26, q: "En la prevención de la carie dental, la información a la población escolar sobre la higiene bucal será una actuación de:", options: { A: "Prevención Primaria.", B: "Prevención secundaria.", C: "Prevención terciaria.", D: "Prevención cuaternaria." }, ans: "A" },
+      { id: 27, q: "La falta de higiene en el paciente puede provocar:", options: { A: "Suciedad en el cuerpo.", B: "Infecciones.", C: "Enfermedad.", D: "Todas son correctas." }, ans: "D" },
+      { id: 28, q: "Para hacer el baño en cama el Auxiliar de Enfermería debe:", options: { A: "Lavarse las manos previamente.", B: "El aseo se realiza en todo el cuerpo al mismo tiempo.", C: "No se retira la colcha.", D: "No se tapa al enfermo." }, ans: "A" },
+      { id: 29, q: "En el recién nacido, una vez se desprenda el cordón umbilical. Señala la correcta:", options: { A: "El baño se podrá realizar cada 2 días.", B: "El baño será diario, sumergiendo al niño en agua a 37°C.", C: "La duración del baño será de 2 minutos como máximo.", D: "Todas son correctas." }, ans: "B" },
+      { id: 30, q: "Dentro del material necesario para la higiene bucal en el enfermo consciente, se encuentra:", options: { A: "Cepillo y seda dental.", B: "Solución antiséptica.", C: "Batea.", D: "Todas son correctas." }, ans: "D" },
+      { id: 31, q: "La posición de Fowler es cuando:", options: { A: "El paciente está semisentado formando un ángulo de 45°, las piernas ligeramente flexionadas y los pies en flexión dorsal.", B: "Se acerca al paciente al lateral de la cama en Decúbito supino, de forma que la cabeza quede colgando fuera de la cama y los brazos extendidos a lo largo del cuerpo.", C: "Se coloca el paciente en el centro de la cama, con los brazos extendidos a lo largo del cuerpo.", D: "Ninguna de las respuestas anteriores es correcta." }, ans: "A" },
+      { id: 32, q: "Artículo 34. Derechos de participación y representación de, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción CORRECTA:", options: { A: "Los trabajadores tienen derecho a participar en la empresa en las cuestiones relacionadas con la prevención de riesgos en el trabajo.", B: "En las empresas o centros de trabajo que cuenten con seis o más trabajadores, la participación de éstos se canalizará a través de sus representantes y de la representación especializada que se regula en este capítulo.", C: "A los Comités de Empresa, a los Delegados de Personal y a los representantes sindicales les corresponde la defensa de los intereses de los trabajadores en materia de prevención de riesgos en el trabajo.", D: "Todas las respuestas son correctas." }, ans: "D" },
+      { id: 33, q: "Una finalidad general de la higiene y aseo del paciente es:", options: { A: "Para la higiene en la parte posterior de su cuerpo se les debe colocar en prono.", B: "Estimular la circulación sanguínea.", C: "La temperatura adecuada del agua para el baño debe ser entre 33-35°C.", D: "En los pacientes tetrapléjicos, la higiene la realizan los familiares." }, ans: "B" },
+      { id: 34, q: "En el aseo de los pies:", options: { A: "Las uñas se recortan después del lavado.", B: "Se debe realizar con un máximo de 4 personas.", C: "Se debe hacer días alternos.", D: "Colocar al paciente de lateral." }, ans: "A" },
+      { id: 35, q: "La pieza de lencería que se puede utilizar para desplazar al paciente en la cama ¿se llama?:", options: { A: "Sábana encimera.", B: "Cubrecolchón.", C: "Entremetida.", D: "Sábana bajera." }, ans: "C" },
+      { id: 36, q: "En el Recién Nacido. Señala la correcta:", options: { A: "El baño de inmersión no se hace hasta que no se desprenda el cordón umbilical.", B: "El jabón ha de ser de pH alcalino.", C: "La temperatura del agua durante el baño debería ser de 33°C.", D: "Limpiarle al niño, los oídos y las fosas nasales con agua oxigenada." }, ans: "A" },
+      { id: 37, q: "Respecto a la higiene del cordón umbilical:", options: { A: "Aproximadamente se desprende a la semana o 10 días de vida.", B: "Se debe mantener limpio y seco en todo momento.", C: "Se debe lavar las manos antes de su cuidado.", D: "Todas son correctas." }, ans: "D" },
+      { id: 38, q: "En lo que respecta a la higiene del paciente inconsciente, el material necesario es:", options: { A: "Depresor lingual.", B: "Riñonera.", C: "Pinzas de Kocher.", D: "Todas son correctas." }, ans: "D" },
+      { id: 39, q: "En la higiene del paciente con politraumatismo y fracturas:", options: { A: "Realizar la higiene sin perder la alineación de las fracturas.", B: "En pacientes tetrapléjicos no se les debe girar en decúbito lateral, sino levantarlos en bloque para la higiene posterior.", C: "La férula en la que se apoya el miembro fraccionado no se retirará.", D: "Todas anteriores son correctas." }, ans: "D" },
+      { id: 40, q: "El colchón alternating se utiliza:", options: { A: "Para prevenir las úlceras de presión.", B: "En pacientes fracturados.", C: "Para enfermos pulmonares.", D: "Para enfermos renales." }, ans: "A" },
+      { id: 41, q: "¿Cómo se denomina el marco que posee la cama ortopédica de Judet cuya finalidad es la de sujetar las poleas?", options: { A: "Marco electrocircular.", B: "Marco de balkan.", C: "Marco de Judet.", D: "Marco de Stroms." }, ans: "B" },
+      { id: 42, q: "La cama más indicada para politraumatizados se denomina:", options: { A: "Ortopédica.", B: "Electrocircular.", C: "De levitación.", D: "Roto-test." }, ans: "B" },
+      { id: 43, q: "El abdomen se divide en 9 cuadrantes. ¿Cómo se llama el cuadrante medio central?", options: { A: "Hipocondrio.", B: "Vacío renal.", C: "Región iliaca derecha.", D: "Zona periumbilical." }, ans: "D" },
+      { id: 44, q: "El movimiento que implica un alejamiento del plano medio se denomina:", options: { A: "Abducción.", B: "Aducción.", C: "Inversión.", D: "Circunducción." }, ans: "A" },
+      { id: 45, q: "La temperatura ambiental recomendada para la unidad del paciente es, en grados centígrados:", options: { A: "30-32 grados.", B: "26-27 grados.", C: "20-22 grados.", D: "18-20 grados." }, ans: "C" },
+      { id: 46, q: "Para levantar a un paciente de 55kg tras un largo periodo de tiempo en la cama, y sentarlo en un sillón, ¿Qué indican los procedimientos como actuación recomendable?", options: { A: "Utilizar la grúa.", B: "Levantarlo en bandeja entre 4 personas.", C: "Sentarle en el lateral de la cama e inmediatamente colocarlo en el sillón para que no se caiga.", D: "Sentarle en el borde de la cama con sus piernas entre las nuestras y asegurarse de que no se marea antes de moverlo." }, ans: "D" },
+      { id: 47, q: "La posición intermedia entre el decúbito prono y el decúbito lateral se denomina:", options: { A: "Posición de Roser.", B: "Fowler.", C: "Decúbito supino.", D: "SIMS." }, ans: "D" },
+      { id: 48, q: "Una de las características de la cama hospitalaria es:", options: { A: "Dimensiones Estándar ancho: 110cm.", B: "Colocada perfectamente debajo de una ventana.", C: "Los colchones son generalmente duros.", D: "Accesible por sus 4 lados." }, ans: "C" },
+      { id: 49, q: "Señale la opción incorrecta en la técnica para hacer la cama ocupada.", options: { A: "Siempre que sea posible, se debe realizar entre 2 personas.", B: "Se debe preservar la intimidad del paciente en todo momento.", C: "Debemos favorecer las corrientes de aire durante la técnica.", D: "Preferiblemente se debe hacer con la cama en horizontal." }, ans: "C" },
+      { id: 50, q: "Las indicaciones más frecuentes para el uso de drenajes son: Señale la incorrecta.", options: { A: "Grandes quemados.", B: "Abscesos.", C: "Lesiones traumáticas.", D: "Tras una cirugía de gran resección." }, ans: "A" },
+      { id: 51, q: "Son complicaciones de un drenaje obstruido...", options: { A: "Molestias y dolor, infecciones, inflamación de la zona.", B: "Infecciones, líquidos, seroso, úlceras de presión.", C: "Líquido seroso, existencia de punto de sutura.", D: "Ausencia de líquido, desgarros." }, ans: "A" },
+      { id: 52, q: "Señale la opción incorrecta:", options: { A: "La posición Mahometana también se conoce como Genupectoral.", B: "La posición de Sims también se conoce como posición de seguridad.", C: "En la posición trendelenburg los pies están más cerca del suelo que de la cabeza.", D: "La posición de litotomía es la más utilizada para dar a luz." }, ans: "C" },
+      { id: 53, q: "A la hora de preparar al paciente para una exploración médica, tendremos en cuenta los siguientes aspectos excepto:", options: { A: "Cuidar la temperatura ambiente de la habitación donde se lleva a cabo.", B: "Informar previamente al paciente de que no se debe orinar horas antes de la exploración.", C: "Medir las constantes vitales antes de la exploración.", D: "Cubrir su cuerpo con una sábana." }, ans: "B" },
+      { id: 54, q: "Para la medición de la capacidad respiratoria de los pulmones, se utiliza:", options: { A: "Tensiómetro.", B: "Ecografía.", C: "PH-metría.", D: "Espirometría simple." }, ans: "D" },
+      { id: 55, q: "Las exploraciones radiológicas con contraste de la vejiga urinaria, se denominan:", options: { A: "Urinocultivo.", B: "Cistografía retrógrada.", C: "Tomografía axial computarizada.", D: "Gammagrafía." }, ans: "B" },
+      { id: 56, q: "Dentro de las necesidades básicas están:", options: { A: "Comer y beber adecuadamente.", B: "Dormir y descansar.", C: "Participar en actividades recreativas.", D: "Todas son correctas." }, ans: "D" },
+      { id: 57, q: "¿Cuál de los siguientes síntomas constituye una complicación post operatoria de la raquianestesia?:", options: { A: "Pirosis.", B: "Ingurgitación.", C: "Reflujo gastroesofágico.", D: "Cefaleas." }, ans: "D" },
+      { id: 58, q: "¿A qué temperatura debe estar el agua para la limpieza del instrumental quirúrgico?:", options: { A: "40-50 grados.", B: "30-40 grados.", C: "20-30 grados.", D: "10-30 grados." }, ans: "A" },
+      { id: 59, q: "La fase que antecede a la intervención y comienza con la preparación del paciente se denomina:", options: { A: "Preoperatorio.", B: "Transoperatorio u operatorio.", C: "Postoperatorio.", D: "Ninguna de las anteriores es correcta." }, ans: "A" },
+      { id: 60, q: "Señale la respuesta correcta. La técnica de rasurado:", options: { A: "Sólo se realiza en mujeres.", B: "Es imprescindible para los pacientes a los que se va a realizar una gastroscopia.", C: "Es muy importante para evitar el riesgo de infección en una herida quirúrgica.", D: "Se realiza días antes de la intervención." }, ans: "C" },
+      { id: 61, q: "Con respecto a los cuidados preoperatorios del paciente, señale la incorrecta:", options: { A: "Administrar enema, generalmente antes de las cirugías digestivas.", B: "Se debe realizar higiene corporal completa.", C: "Se realizan en la sala de despertar.", D: "Los Técnicos Auxiliares de Enfermería ayudarán al enfermo a que se encuentre tranquilo." }, ans: "C" },
+      { id: 62, q: "¿Las pinzas que sujetan los campos estériles que cubren al paciente entre sí, limitando la zona o campo operatorio son?:", options: { A: "Pinzas de Kelly.", B: "Mosquito.", C: "Pinzas de talla o campo.", D: "Pinzas de Mayo." }, ans: "C" },
+      { id: 63, q: "La desinfección química no se realiza mediante:", options: { A: "Inmersión.", B: "Pulverización.", C: "Radiación.", D: "Vaporización." }, ans: "C" },
+      { id: 64, q: "Para la desinfección de piel y mucosas no está indicado el uso de:", options: { A: "La clorhexidina.", B: "Aldehídos.", C: "Compuestos yodados.", D: "Alcohol etílico al 70%." }, ans: "B" },
+      { id: 65, q: "Son condiciones de un buen desinfectante:", options: { A: "Baja actividad residual, económico, inodoro.", B: "Amplio espectro, olor penetrante, económico.", C: "Amplio espectro, acción inmediata, inodoro.", D: "Acción inmediata y baja actividad residual." }, ans: "C" },
+      { id: 66, q: "¿Qué capa de la pared del corazón lo envuelve externamente?", options: { A: "Pericardio.", B: "Endocardio.", C: "Miocardio.", D: "Ninguna de las anteriores es correcta." }, ans: "A" },
+      { id: 67, q: "¿Cuál de las siguientes NO es un material necesario para medir la TA?:", options: { A: "Silla.", B: "Fonendoscopio.", C: "Termómetro", D: "Esfigmomanómetro." }, ans: "C" },
+      { id: 68, q: "Valores entre 37,1 °C-37,9°C se considera:", options: { A: "Hipotermia.", B: "Febrícula o décimas de fiebre.", C: "Hipertermia.", D: "Temperatura normal." }, ans: "B" },
+      { id: 69, q: "El control de la temperatura se produce en:", options: { A: "El bulbo raquídeo.", B: "El hipotálamo.", C: "Sistema nervioso periférico.", D: "Ninguna es correcta." }, ans: "B" },
+      { id: 70, q: "Las pérdidas de líquidos se realizan a través de:", options: { A: "Orina y heces.", B: "Vía respiratoria.", C: "Piel (sudor y transpiración).", D: "Todas son correctas." }, ans: "D" },
+      { id: 71, q: "La gráfica de hospitalización es un documento:", options: { A: "Que permite recoger datos del paciente, medición de sus constantes y parámetros como la glucemia.", B: "Del servicio de admisión.", C: "Se mantiene guardada en el archivo cuando el paciente está hospitalizado.", D: "Todas las respuestas son correctas." }, ans: "A" },
+      { id: 72, q: "Llamamos constantes vitales a:", options: { A: "Temperatura, respiración, pulso, tensión arterial y presión venosa central.", B: "Temperatura, respiración, tensión arterial, pulso, estado emocional y diuresis.", C: "Pulso, tensión arterial, respiración y diuresis.", D: "Temperatura, respiración y estado emocional." }, ans: "A" },
+      { id: 73, q: "Características de las venas. Señale la incorrecta:", options: { A: "Devuelven la sangre al corazón procedente de los tejidos.", B: "Conducen sangre venosa, pobre en O2 y rica en CO2.", C: "Son los vasos sanguíneos de menos calibre.", D: "Sus vasos de menor calibre se denominan vénulas." }, ans: "C" },
+      { id: 74, q: "Con respecto a las frecuencias del pulso.", options: { A: "Se considera bradicardia o frecuencias<100lpm.", B: "Se considera taquicardia a frecuencias>40lpm.", C: "Frecuencia normal 60-80lpm.", D: "Frecuencia normal 40-55lpm." }, ans: "C" },
+      { id: 75, q: "El aporte de líquidos al organismo no se produce a través:", options: { A: "Los alimentos.", B: "Las bebidas.", C: "La transpiración.", D: "Producción endógena de agua." }, ans: "C" },
+      { id: 76, q: "Son factores que afectan al equilibrio de líquidos y electrólitos.", options: { A: "Ingestión insuficiente.", B: "Edad.", C: "Estrés.", D: "Todas son ciertas." }, ans: "D" },
+      { id: 77, q: "No se considera una patología de los vasos sanguíneos:", options: { A: "Trombosis.", B: "Aneurisma.", C: "Pericarditis.", D: "Arteriosclerosis" }, ans: "C" },
+      { id: 78, q: "¿Cuál de los siguientes datos NO se considera factor influyente en la temperatura corporal?", options: { A: "Frecuencia cardiaca.", B: "Hora del día.", C: "Influencia hormonal.", D: "Edad." }, ans: "A" },
+      { id: 79, q: "Aspectos a revisar en el examen físico del sistema respiratorio son:", options: { A: "Ruidos respiratorios.", B: "Cianosis.", C: "Tos, disnea.", D: "Todas son correctas." }, ans: "D" },
+      { id: 80, q: "Respecto a la entrevista como método de obtención de datos, señala la correcta:", options: { A: "Es el método más importante para la obtención de datos, y complementa a la observación.", B: "Consiste en una conversación, previamente planificada entre el enfermero y el paciente.", C: "Es un procedimiento estructurado en tres etapas", D: "Todas son correctas" }, ans: "D" },
+      { id: 81, q: "Al engrosamiento patológico de las uñas, sobre todo en el del primer dedo del pie se denomina:", options: { A: "Onicomicosis.", B: "Onicocriptosis.", C: "Onicogrifosis.", D: "Onicolisis." }, ans: "C" },
+      { id: 82, q: "El espacio entre la piel y la uña se denomina:", options: { A: "Lúnula.", B: "Cutícula.", C: "Lecho ungueal.", D: "Lámina ungueal." }, ans: "C" },
+      { id: 83, q: "En el grado IV del coma:", options: { A: "Hay ausencia absoluta de respuesta.", B: "No hay respiración espontánea.", C: "El paciente tiene postura flácida con total ausencia de respuesta.", D: "Todas son correctas." }, ans: "D" },
+      { id: 84, q: "Son fuentes de recogida de datos:", options: { A: "El propio individuo.", B: "Familia del paciente.", C: "Historia clínica.", D: "Todas son correctas" }, ans: "D" },
+      { id: 85, q: "La sarna:", options: { A: "Es conocida también como escabiosis.", B: "Se debe a un ácaro.", C: "Afecta sobre todo a la epidermis.", D: "Todas son correctas" }, ans: "D" },
+      { id: 86, q: "No son signos objetivos en la toma de datos al paciente.", options: { A: "Las sensaciones del paciente.", B: "Diuresis.", C: "Temperatura.", D: "Pústula." }, ans: "A" },
+      { id: 87, q: "¿Cuál de las siguientes lesiones de la piel NO se considera una lesión primaria?", options: { A: "Ampolla.", B: "Mácula.", C: "Cicatriz", D: "Pústula." }, ans: "C" },
+      { id: 88, q: "¿Cuál de los siguientes términos no implica una frecuencia respiratoria alterada?", options: { A: "Disnea.", B: "Apnea.", C: "Eupnea.", D: "Taquipnea." }, ans: "C" },
+      { id: 89, q: "En el examen dinámico del tórax, se valorará:", options: { A: "El tipo de respiración.", B: "La frecuencia respiratoria.", C: "El ritmo respiratorio.", D: "Todas son correctas." }, ans: "D" },
+      { id: 90, q: "Con respecto al pelo, señale la incorrecta:", options: { A: "Está formado por el tallo y la raíz.", B: "Consta de 3 capas: Médula, corteza y cutícula.", C: "Las células de queratina del pelo determinan el color del mismo", D: "La raíz del pelo se encuentra en el folículo piloso." }, ans: "C" },
+      { id: 91, q: "En cuanto a las técnicas básicas para entrevistar, es cierto que:", options: { A: "Reducir barreras es una técnica no verbal.", B: "La clasificación es una técnica no verbal.", C: "La escucha es una técnica verbal.", D: "El uso de preguntas abiertas es una técnica no verbal." }, ans: "A" },
+      { id: 92, q: "¿Cuál es la cantidad de orina (diuresis) normal por 24/h emitida por un individuo de unos 75/kg de peso en condiciones normales?", options: { A: "De 1.500 a 2.000cc", B: "De 800 a 1.450cc", C: "De 1.200 a 1.500cc", D: "Todas son correctas." }, ans: "C" },
+      { id: 93, q: "Según el volumen de diuresis, ¿Cuándo hablamos de que el paciente está en anuria?", options: { A: "Cuando el volumen de diuresis es 0 ml.", B: "Cuando el volumen de diuresis es inferior a 20ml/día.", C: "Cuando el volumen de diuresis es inferior a 100ml/día.", D: "Todas son correctas." }, ans: "D" },
+      { id: 94, q: "En las deposiciones del paciente, la coloración es importante, y nos proporciona gran información, si ésta es blanquecina decimos:", options: { A: "El paciente tiene una rectorragia.", B: "El paciente tiene una dieta rica en lácteos.", C: "Son deposiciones acólicas.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 95, q: "Para realizar un sondaje nasogástrico debemos:", options: { A: "Colocamos la punta de la sonda desde la nariz hasta el estómago.", B: "Colocamos la punta de la sonda desde el lóbulo de la oreja hasta el estómago.", C: "Colocamos la punta de la sonda en el lóbulo de la oreja y desde allí se mide hasta la punta de la nariz y desde ésta última, hasta la altura del estómago.", D: "Ninguna es correcta" }, ans: "C" },
+      { id: 96, q: "Sobre el sondaje rectal:", options: { A: "Para su colocación, colocaremos al paciente en posición Sims izquierda.", B: "Consiste en la introducción de una sonda en el recto a través del ano.", C: "Se debe dejar colocada la sonda de 20-25 minutos.", D: "Todas son correctas." }, ans: "D" },
+      { id: 97, q: "La colostomía es:", options: { A: "Es el abocamiento de un sector del colon hacia el exterior, generalmente hacia la pared abdominal anterolateral, para das salida al exterior del contenido colónico (contenido fecal).", B: "Es la apertura artificial del intestino delgado a la pared abdominal desembocando en un estoma o ano artificial.", C: "La producción de encimas por parte del intestino grueso, cuya secreción es el moco necesario para lubricar el contenido intestinal durante su paso lento por esta porción del intestino.", D: "Todas son correctas." }, ans: "A" },
+      { id: 98, q: "Tipos de enemas:", options: { A: "Enema de limpieza, enema de retención, enema medicamentoso, enema nutritivo y enema opaco.", B: "Enema de aseo, enema de retención, enema medicamentoso y enema baritado.", C: "Enema de limpieza, enema farmacológico, enema nutritivo y enema traslúcido.", D: "Enema de limpieza o evacuante, enema de retención, enema medicamentoso, enema alimenticio y enema opaco o baritado." }, ans: "D" },
+      { id: 99, q: "Para el análisis sistemático de orina:", options: { A: "El recipiente de la muestra deberá ir debidamente identificado y acompañado de la petición rellenada por el TCAE.", B: "Si la orina se recoge por micción espontánea se aprovecha toda la micción, no teniendo que desechar el primer chorro en ningún caso.", C: "Si el exterior del recipiente se contamina, no lo tocaremos para no contaminarlo más", D: "Ninguna es correcta." }, ans: "D" },
+      { id: 100, q: "Existen tres tipos fundamentales de estomas. Señale la respuesta correcta.", options: { A: "Colostomía, Ileostomía y Urostomía.", B: "Colostomía, Yeyunostomía y Proctrotomía.", C: "Ileostomía, Urostomía y esofagostomía.", D: "Cecostomía, Urostomía y Yeyunostomía." }, ans: "A" },
+      { id: 101, q: "¿Qué producen las principales células del estómago?", options: { A: "Factor intrínseco.", B: "CLH.", C: "Pepsina.", D: "Mucina." }, ans: "C" },
+      { id: 102, q: "¿Qué es un coprocultivo?", options: { A: "Un estudio vírico de las heces.", B: "Un estudio bacteriológico de las heces cuyo objeto es evidenciar la existencia de un germen no habitual por microscopia directa o bien por cultivo específico.", C: "Es un cultivo vírico de las deposiciones líquidas cuyo objeto es evidenciar la no existencia de gérmenes vivos.", D: "Todas son correctas." }, ans: "B" },
+      { id: 103, q: "El estudio del sedimento de orina:", options: { A: "Se realiza al microscopio una vez evaporada.", B: "Se realiza al microscopio una vez centrifugada.", C: "Se hace al microscopio una vez centrifugada y evaporada.", D: "Todas son correctas." }, ans: "B" },
+      { id: 104, q: "¿Cuáles son los parásitos más frecuentes en las heces?", options: { A: "Helmintos y Protozoos.", B: "Helmintos y Oxiuros.", C: "Protozoos y Oxiuros", D: "Todas son correctas." }, ans: "A" },
+      { id: 105, q: "En la extracción de sangre venosa: Señale la respuesta correcta.", options: { A: "Las venas más utilizadas para una punción son la vena radial, la vena cefálica y la vena femoral.", B: "Las venas más utilizadas para una punción son la vena femoral, la vena radial y la vena cefálica.", C: "Las venas más utilizadas para una punción son la vena cubital, la vena cefálica y la vena basílica.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 106, q: "Fundamento del Hemocultivo.", options: { A: "Extracción de sangre para cultivo que se realiza a los pacientes con fiebre superior a 38°c durante como mínimo una semana de evolución.", B: "Extracción de sangre para su cultivo que se realiza a los pacientes con fiebre superior a 38°c durante como mínimo 10 días de evolución.", C: "Extracción de sangre para cultivo que se suele realizar cuando el paciente tiene un pico febril y se quiere detectar el microorganismo causante.", D: "Todas son correctas." }, ans: "C" },
+      { id: 107, q: "En el transporte de la muestra para hemocultivo, debemos tener en cuenta; Señalar la respuesta incorrecta.", options: { A: "Una vez obtenidas las 3 muestras se envían al laboratorio.", B: "Si no se envían inmediatamente al laboratorio se mantendrán en el refrigerador a 4-6°C)", C: "Se mantendrán en una estufa de cultivo a 36-37°C) Si no se envían inmediatamente al laboratorio.", D: "Nunca se refrigerarán." }, ans: "B" },
+      { id: 108, q: "Lugares donde se realiza la punción cutánea.", options: { A: "Talón y lóbulo de la oreja.", B: "Talón y yema de los dedos.", C: "Lóbulo de la oreja y yema de los dedos.", D: "Todas son correctas." }, ans: "D" },
+      { id: 109, q: "En el transporte de las muestras de esputo, debemos tener en cuenta: Elegir la respuesta correcta.", options: { A: "Si la muestra no es enviada en un periodo inferior a 4/horas al laboratorio, debe conservarla el propio paciente.", B: "Si la muestra no es enviada en un periodo inferior a 4/horas al laboratorio, se conservará en estufa a una temperatura de 36-37°C)", C: "Si la muestra no es enviada en un periodo de tiempo inferior a 2/horas al laboratorio, debe conservarse en la nevera a 4°C)", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 110, q: "En los exudados de abscesos. Señale la respuesta incorrecta.", options: { A: "Se desinfecta la zona con antiséptico, (tipo Betadine), con movimientos circulares desde la zona donde se va a realizar la punción hacia afuera.", B: "No es preciso material estéril.", C: "Se punciona y aspira de forma aséptica.", D: "Es necesario un volumen de entre 5-10ml." }, ans: "B" },
+      { id: 111, q: "Los residuos del grupo III (Sanitarios específicos o de bioriesgo):", options: { A: "Los residuos de sangre y hemoderivados y otros residuos líquidos del grupo III, se recogerán en recipientes rígidos.", B: "Los residuos cortantes y punzantes se eliminarán en recipientes rígidos.", C: "Se recogerán en recipientes rígidos o semirrígidos o en bolsas amarillas.", D: "Todas son correctas." }, ans: "D" },
+      { id: 112, q: "Transporte interno de los residuos sanitarios.", options: { A: "La retirada de los residuos sanitarios para su posterior almacenamiento intermedio o final, se realizará con una frecuencia semanal.", B: "La retirada de los residuos sanitarios para su posterior almacenamiento intermedio o final, se realizará con una frecuencia quincenal.", C: "La retirada de los residuos sanitarios para su posterior almacenamiento intermedio o final se realizará con una frecuencia diaria.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 113, q: "¿A qué se conoce como residuos biosanitarios?", options: { A: "A los residuos compuestos por restos de medicamentos citotóxicos y todo el material que haya estado en contacto con ellos.", B: "A todos los residuos cualquiera que sea su estado, no generados en centros sanitarios incluidos envases.", C: "A aquellos residuos específicos de la actividad sanitaria, potencialmente contaminados con sustancias biológicas al haber entrado en contacto con pacientes.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 114, q: "El lugar de la punción para la recogida de muestra del líquido cefalorraquídeo, se realizará entra las vértebras...", options: { A: "L1, L2 y L3.", B: "L4, L5 y L6.", C: "L2, L3 y L4.", D: "L3, L4 y L5." }, ans: "D" },
+      { id: 115, q: "En el cambio de ropa a un enfermo:", options: { A: "Se realiza cuando duerme.", B: "Nos ayudamos de los familiares.", C: "No se puede tardar más de 10 minutos.", D: "Se procede a la abertura del camisón y se saca la manga del brazo libre del sistema de suero." }, ans: "D" },
+      { id: 116, q: "¿Cómo se denominan a las bacterias que pueden crecer sin la presencia del Oxígeno?", options: { A: "Aerobias.", B: "Saprófitas.", C: "Hemolíticas.", D: "Anaeróbicas." }, ans: "D" },
+      { id: 117, q: "¿En qué Decreto se ordena la gestión de residuos sanitarios del Servicio Canario de la Salud?", options: { A: "Decreto 102/2002, de 26 de Julio.", B: "Decreto 102/2002, de 18 de Julio.", C: "Decreto 104/2002, de 26 de Julio.", D: "Decreto 104/2002, de 18 de Julio." }, ans: "C" },
+      { id: 118, q: "Sabemos que los micronutrientes:", options: { A: "Son las vitaminas y los minerales.", B: "Sólo están presentes en pequeñas proporciones.", C: "Son imprescindibles para el mantenimiento de la vida.", D: "Todas son correctas." }, ans: "D" },
+      { id: 119, q: "¿Cuáles son las funciones de los glúcidos?", options: { A: "Función energética y de reserva.", B: "Función plástica o estructural.", C: "Función de reserva, función energética y función plástica o estructural", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 120, q: "¿Cómo pueden ser los ácidos grasos?", options: { A: "Muy saturados y poco saturados.", B: "Poliinsaturados y poco saturados.", C: "Saturados, insaturados y poliinsaturados.", D: "Todas son correctas." }, ans: "C" },
+      { id: 121, q: "¿Cuáles son las funciones de los lípidos?", options: { A: "Función protectora y función energética.", B: "Función reguladora y función protectora.", C: "Función protectora y función de tránsito.", D: "Función energética, función plástica y función reguladora." }, ans: "D" },
+      { id: 122, q: "¿Cómo se clasifican los aminoácidos?", options: { A: "Dipéptidos, tripéptidos, tetrapéptidos y grasas.", B: "Dipéptidos, tripéptidos, grasas y proteínas.", C: "Dipéptidos, tripéptidos, polipéptidos y proteínas.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 123, q: "Una alimentación equilibrada es:", options: { A: "La ingesta diaria de alimentos que aportan los nutrientes necesarios para garantizar el desarrollo y mantenimiento adecuados en el organismo.", B: "La ingesta semanal de alimentos que aportan los nutrientes necesarios para garantizar el desarrollo a largo plazo del organismo.", C: "La ingesta de los alimentos que tomamos en el desayuno ya que es la comida principal.", D: "Todas son correctas." }, ans: "A" },
+      { id: 124, q: "Los alimentos naturales se dividen en grupos. ¿Qué alimentos pertenecen al tercer grupo?", options: { A: "Cereales, arroz, pan, pasta y azúcar.", B: "Legumbres, frutos secos y tubérculos", C: "Leche y derivados.", D: "Grasas, aceites y mantequillas." }, ans: "B" },
+      { id: 125, q: "Definición de la Toxiinfección alimentaria.", options: { A: "Son patologías producidas por la ingesta de alimentos.", B: "Son patologías producidas por la ingesta de alimentos contaminados por microorganismos patógenos.", C: "Son patologías producidas por la ingesta de alimentos deshidratados por microorganismos patógenos.", D: "Todas son correctas." }, ans: "B" },
+      { id: 126, q: "La Triquinosis o Triquinelosis...", options: { A: "Es una toxiinfección alimentaria producida por parásitos.", B: "Se transmite por la carne cruda o poco cocida.", C: "Afecta a los músculos y órganos mesentéricos del cerdo y del hombre.", D: "Todas son correctas." }, ans: "D" },
+      { id: 127, q: "Tipos de Lactancias.", options: { A: "Lactancia predominantemente mixta.", B: "Lactancia artificial y lactancia natural.", C: "Lactancia materna o lactancia mixta.", D: "Lactancia artificial, lactancia mixta y lactancia natural o materna." }, ans: "D" },
+      { id: 128, q: "En la dieta hipocalórica...", options: { A: "Es una dieta baja en calorías.", B: "Hay que restringir los hidratos de carbono, las grasas y el alcohol.", C: "Su aporte calórico oscila entre los 800-2000 calorías.", D: "Todas son correctas." }, ans: "D" },
+      { id: 129, q: "¿Qué es una dieta laxante?", options: { A: "Es una dieta con alimentos ricos en residuos y fibra indicada para pacientes con estreñimiento.", B: "Es una dieta rica en alimentos grasos para que ayuden en el tracto intestinal.", C: "Es una dieta baja en potasio que facilite la digestión.", D: "Es una dieta con alimentos ricos en residuos y fibra indicada para pacientes con diarreas" }, ans: "A" },
+      { id: 130, q: "¿Que se conoce como nutrición parenteral?", options: { A: "Es una técnica para la administración de fórmulas dietéticas por medio de S.N.G.", B: "Es una técnica para la administración de fórmulas dietéticas por vía intravenosa, con el fin de mantener la síntesis de proteínas.", C: "Es una técnica para la administración de fórmulas dietéticas por vía capilar con el fin de mantener la hidratación del paciente.", D: "Es una técnica para la administración de fórmulas dietéticas por vía intramuscular con el fin de mantener la síntesis de glucosa." }, ans: "B" },
+      { id: 131, q: "Los fármacos hipotensores o antihipertensivos...", options: { A: "Aumentan la resistencia periférica o el gasto cardiaco.", B: "No están indicados en el tratamiento de la HTA)", C: "Disminuyen la resistencia periférica o el gasto cardiaco.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 132, q: "La insulina...", options: { A: "Es un fármaco que aumenta la concentración de glucosa en sangre.", B: "Es una hormona que permite a la glucosa atravesar la membrana celular y aumenta el consumo de glucosa por parte del hígado, el tejido adiposo y el músculo estriado para disminuir la concentración de ésta en la sangre.", C: "Es una hormona que impide a la glucosa atravesar la membrana celular.", D: "Todas son correctas." }, ans: "B" },
+      { id: 133, q: "¿Qué vía de administración se está utilizando cuando colocamos el fármaco bajo la lengua?", options: { A: "Vía oral.", B: "Vía supralingual.", C: "Vía tópica.", D: "Vía sublingual." }, ans: "D" },
+      { id: 134, q: "¿Cómo se denomina, cuando una persona es incapaz de metabolizar una dosis de un fármaco antes de recibir la siguiente dosis?", options: { A: "Se denomina, efecto secundario.", B: "Se denomina, tolerancia a un fármaco.", C: "Se denomina, efecto ideosincrásico.", D: "Se denomina efecto acumulativo." }, ans: "D" },
+      { id: 135, q: "¿Cómo se denomina al fármaco constituido por sustancias sin acción farmacológica?", options: { A: "Placebo.", B: "Principio activo.", C: "Excipiente.", D: "Inofensivo." }, ans: "A" },
+      { id: 136, q: "Señalar la respuesta incorrecta respecto a las ventajas e inconvenientes de los fármacos orales.", options: { A: "Son simples y cómodos, (el paciente los puede tomar por sí mismo).", B: "Son de absorción rápida, (son adecuados para tratamiento de urgencias).", C: "Constituyen riesgos en el hogar, (accidentes infantiles).", D: "Pueden producir irritación, sabor desagradable, coloración dental..." }, ans: "B" },
+      { id: 137, q: "A la enfermedad causada inintencionadamente por un tratamiento médico se le denomina.", options: { A: "Enfermedad rara.", B: "Enfermedad congénita.", C: "Enfermedad iatrogénica.", D: "Enfermedad idiopática." }, ans: "C" },
+      { id: 138, q: "Cuando administramos una pomada ocular, la debemos aplicar en:", options: { A: "En el Saco conjuntival o parte inferior del párpado.", B: "Parte superior del párpado, (apéndice orbicular).", C: "Parte lateral externa.", D: "Parte lateral interna." }, ans: "A" },
+      { id: 139, q: "La vía tópica:", options: { A: "Utiliza la piel y las mucosas para la administración de fármacos.", B: "Se absorbe el fármaco en la mucosa rectal.", C: "Es la vía de elección en las urgencias.", D: "Todas son correctas." }, ans: "A" },
+      { id: 140, q: "Dentro de los fármacos que actúan sobre el aparato digestivo, ¿Qué se conoce como antiácidos?", options: { A: "Son neutralizantes de la secreción ácida gástrica.", B: "Son acelerantes de la secreción ácida gástrica.", C: "Son desencadenantes de la secreción ácida gástrica.", D: "Todas son incorrectas." }, ans: "A" },
+      { id: 141, q: "Dentro de los fármacos que actúan sobre la sangre y los órganos hematopoyéticos, ¿Qué son los anticoagulantes?", options: { A: "Son fármacos que actúan ayudando a la coagulación de la sangre.", B: "Son fármacos que actúan inhibiendo la coagulación de la sangre y aumenta el tiempo de coagulación.", C: "Son fármacos que disminuyen el tiempo de coagulación.", D: "Todas son incorrectas." }, ans: "B" },
+      { id: 142, q: "Los fármacos denominados antiarrítmicos:", options: { A: "Aumentan la frecuencia cardiaca.", B: "Normalizan el ritmo y la frecuencia cardiaca.", C: "Ralentizan el ritmo y la frecuencia cardiaca.", D: "Todas son correctas." }, ans: "B" },
+      { id: 143, q: "Inconvenientes de los fármacos orales.", options: { A: "Tienen lenta absorción, inadecuado para tratamiento de urgencias", B: "Su eficacia es relativa, dependiente de la absorción gastrointestinal.", C: "No adecuados para todos los pacientes.", D: "Todas son correctas." }, ans: "D" },
+      { id: 144, q: "El calor se puede propagar de un cuerpo a otro por medio de los siguientes mecanismos:", options: { A: "Conducción, propulsión, radiación y conversión.", B: "Propulsión, radiación, convección y conversión.", C: "Conducción, convección, radiación y conversión.", D: "Conducción, convección, propulsión y conversión." }, ans: "C" },
+      { id: 145, q: "La fisioterapia utiliza agentes físicos (frío y calor), aplicándolos a las superficies corporales, con el fin de aprovechar los efectos terapéuticos que poseen.", options: { A: "Si.", B: "No.", C: "A veces", D: "Ninguna es correcta." }, ans: "A" },
+      { id: 146, q: "Los efectos del calor sobre el organismo son:", options: { A: "Aplicado localmente produce una dilatación de los vasos sanguíneos locales.", B: "Produce una mayor afluencia de sangre hacia los tejidos periféricos.", C: "Los resultados óptimos del tratamiento aparecen a los 20-30 minutos tras su aplicación.", D: "Todas son correctas." }, ans: "D" },
+      { id: 147, q: "Crioterapia, efectos del frío sobre el organismo.", options: { A: "Produce vasoconstricción en la zona de aplicación y adyacentes.", B: "Produce vasodilatación.", C: "Aumenta el calibre de los vasos sanguíneos.", D: "Aumenta el aporte de sangre a los tejidos." }, ans: "A" },
+      { id: 148, q: "¿Cuáles son los efectos locales del frío sobre el organismo?", options: { A: "Antitusivo, anestésico local, antihemorrágico, antitérmico.", B: "Antiinflamatorio y anestésico local.", C: "Anestésico local y antihemorrágico.", D: "Antiinflamatorio, anestésico local, antihemorrágico, antitérmico." }, ans: "D" },
+      { id: 149, q: "¿Cuáles son las formas de aplicación del frío húmedo?", options: { A: "Compresas frías, lociones o fricciones frías, baños de agua caliente y remojo en frío.", B: "Compresas calientes, lociones o fricciones frías, baños de agua fría, y remojo en frío.", C: "Lociones o fricciones frías, baños de agua fría, remojo en frío y compresas frías.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 150, q: "¿En qué caso está indicado la aplicación de frío local como medida terapéutica?", options: { A: "En cuidados inmediatos o urgentes, en estados postraumáticos recientes.", B: "En el alivio del espasmo muscular agudo.", C: "En el alivio del dolor en calambres menstruales.", D: "Todas son correctas." }, ans: "D" },
+      { id: 151, q: "En los baños de alcohol, como aplicación local del frío...", options: { A: "Es un tipo de frío húmedo que utiliza alcohol diluido en agua al 50%.", B: "Es una modalidad de frío húmedo que utiliza alcohol diluido en agua al 30%.", C: "Es una modalidad de frío húmedo que utiliza alcohol diluido en agua al 40", D: "Ninguna es correcta." }, ans: "A" },
+      { id: 152, q: "Existen diferentes tratamientos con efectos terapéuticos dentro de la fisioterapia, cuando se utiliza el frío se denomina...", options: { A: "Masoterapia.", B: "Crioterapia.", C: "Termoterapia.", D: "Electroterapia." }, ans: "B" },
+      { id: 153, q: "La crioterapia es una de las terapias usadas en la actualidad, entre sus efectos locales tenemos:", options: { A: "Disminución de la temperatura.", B: "Vasoconstricción.", C: "Disminución del dolor.", D: "Todas son correctas." }, ans: "D" },
+      { id: 154, q: "Las lámparas de rayos infrarrojos se utilizan para la terapia con calor local, ¿A que distancia se debe colocar del cuerpo?", options: { A: "Se deben colocar directamente sobre la piel.", B: "A 20cm de la zona a tratar.", C: "A 60cm de la zona a tratar.", D: "A 45cm de la zona a tratar." }, ans: "D" },
+      { id: 155, q: "¿En qué casos estaría contraindicada la crioterapia?", options: { A: "Cuando existan inflamaciones.", B: "Cuando queremos bajar la temperatura.", C: "Para aliviar el dolor.", D: "Cuando existan lesiones cutáneas." }, ans: "D" },
+      { id: 156, q: "Las vías respiratorias inferiores están formadas:", options: { A: "Nariz, faringe, laringe y tráquea.", B: "Faringe, laringe y bronquios.", C: "Senos paranasales, laringe, tráquea y alveolos.", D: "Laringe, tráquea, bronquios, bronquiolos y alveolos." }, ans: "D" },
+      { id: 157, q: "La laringe es un órgano que comunica la faringe con la tráquea y...", options: { A: "Ocupa desde la sexta vértebra cervical hasta la octava.", B: "Ocupa desde la cuarta vértebra cervical hasta la sexta vértebra cervical.", C: "Ocupa desde la primera vértebra cervical hasta la tercera vértebra cervical.", D: "Ninguna es correcta." }, ans: "B" },
+      { id: 158, q: "¿En qué consiste la oxigenoterapia?", options: { A: "Consiste en la administración de oxígeno con la finalidad de establecer la tasa anormal de oxígeno en sangre.", B: "Consiste en la administración de oxígeno gaseoso con la finalidad de establecer la tasa normal de oxígeno en sangre.", C: "Consiste en la ventilación de la habitación con el fin de que el paciente oxigene.", D: "Ninguna es correcta." }, ans: "B" },
+      { id: 159, q: "Con respecto a las balas de oxígeno...", options: { A: "Contienen O2 a una presión superior a la atmosférica y a la Temperatura de 21°C)", B: "Las unidades en la que se expresa la capacidad de una bala puede ser: Litros, Atmósferas de Presión, mmHg o Kg/cc", C: "Las balas están provistas de un manómetro que mide la presión de O2 en el interior de la bala)", D: "Todas son correctas." }, ans: "D" },
+      { id: 160, q: "En los equipos de Oxigenoterapia, en el sistema de humidificación...", options: { A: "Para administrar O2, es necesario de proveerlo del grado de humedad adecuado para evitar irritación y sequedad de la mucosa e incluso otras lesiones.", B: "No hay que humidificar nunca.", C: "Solo hay que humidificar en verano o cuando las temperaturas estén por encima de 25°C", D: "Ninguna es correcta." }, ans: "A" },
+      { id: 161, q: "El tubo endotraqueal, una vez fijado por neumotaponamiento a la tráquea se puede conectar:", options: { A: "Directamente al caudalímetro interponiendo un filtro.", B: "Se puede ventilar manualmente con un ambur que a su vez se conecta al caudalímetro.", C: "Se puede conectar a la ventilación mecánica.", D: "Todas son correctas." }, ans: "D" },
+      { id: 162, q: "¿Qué es el resucitador manual?", options: { A: "Es un dispositivo con un balón autoinflable y una válvula que evita la reinspiración.", B: "Puede emplearse con mascarilla o directamente sobre el tubo endotraqueal.", C: "Poseen una toma de oxígeno y como accesorio, un reservorio con el que se pueden alcanzar concentraciones de O2 cercanos al 100%.", D: "Todas son correctas." }, ans: "D" },
+      { id: 163, q: "Precauciones en la oxigenoterapia.", options: { A: "Las balas de oxígeno se colocan horizontalmente.", B: "Comprobar que el frasco humidificador contiene agua destilada que supere la señal indicada.", C: "Las balas de oxígeno se colocan verticalmente.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 164, q: "Los drenajes:", options: { A: "Facilitan la salida al exterior de líquidos o gases que se han acumulado de manera anormal en el organismo.", B: "El penrose es un sistema de drenaje abierto activo.", C: "Los drenajes permiten la evacuación de líquidos o gases pero retrasa la cicatrización.", D: "Todas son correctas." }, ans: "A" },
+      { id: 165, q: "Material necesario para la aspiración de secreciones:", options: { A: "Sonda de aspiración, sistema de aspiración y bolsa de recolección.", B: "Conexión en Y o en T, guantes estériles y recipiente con solución antiséptica.", C: "Suero fisiológico o agua bidestilada.", D: "Todas son correctas." }, ans: "D" },
+      { id: 166, q: "Desventajas de la mascarilla simple.", options: { A: "Puede producir retención de CO2 cuando no es suficiente la tasa de flujo de oxígeno", B: "No permite utilizar flujos menores a 5 litros por minuto.", C: "Es incómoda para el recién nacido.", D: "Todas son correctas." }, ans: "D" },
+      { id: 167, q: "¿Cuál es la capacidad pulmonar total en condiciones normales?", options: { A: "1,5 litros.", B: "3,5 litros.", C: "4,5 litros.", D: "5,5 litros." }, ans: "D" },
+      { id: 168, q: "¿Por qué vía se transmite la enfermedad conocida como tuberculosis?", options: { A: "Contacto.", B: "Hemática.", C: "Respiratoria.", D: "Oral/fecal." }, ans: "C" },
+      { id: 169, q: "En las infecciones hospitalarias, ¿Qué patología causan más muertes?", options: { A: "Neumonías.", B: "Infecciones cutáneas-mucosas.", C: "Infecciones bucales.", D: "Infecciones de oído." }, ans: "A" },
+      { id: 170, q: "Las mascarillas quirúrgicas, ¿Para cuántas intervenciones son?", options: { A: "Para siempre, porque se esterilizan.", B: "Para toda la mañana.", C: "Para cada semana.", D: "Exclusivamente para una." }, ans: "D" },
+      { id: 171, q: "Para acceder a una zona estéril ¿Qué prenda es la primera en ponerse?:", options: { A: "Gorros.", B: "Guantes.", C: "Calzas.", D: "Bata." }, ans: "C" },
+      { id: 172, q: "Durante el lavado quirúrgico de manos, ¿Cómo no debe cerrarse el grifo del agua?", options: { A: "Con las manos directamente.", B: "Con el codo.", C: "Con el sistema pedal del pie.", D: "Con la cabeza." }, ans: "A" },
+      { id: 173, q: "El lavado de manos debe realizarse por primera vez en la jornada...", options: { A: "Al salir del trabajo.", B: "Al llegar al trabajo.", C: "Antes de salir de casa.", D: "Después de ir al servicio." }, ans: "B" },
+      { id: 174, q: "¿Por qué son necesarios los guantes quirúrgicos en una cirugía?", options: { A: "Para no ensuciarnos las manos.", B: "Porque el lavado de manos quirúrgico no garantiza la eliminación de los microorganismos.", C: "No se utilizan guantes.", D: "Todas son correctas." }, ans: "B" },
+      { id: 175, q: "¿Cuál de las siguientes opciones son barreras higiénicas propiamente químicas?:", options: { A: "Ponernos Bata.", B: "Lavado quirúrgico de manos.", C: "Empleo de desinfectantes y antisépticos.", D: "Usar guantes." }, ans: "C" },
+      { id: 176, q: "¿Cuál es la medida más eficaz para la prevención de bacteriemias de tipo hospitalario?", options: { A: "Uso de mascarillas.", B: "Lavado de manos quirúrgico.", C: "Cuidadosa elección y mantenimiento de las cánulas arteriales y venosas.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 177, q: "Frente a la cólera ¿Qué tipo de aislamiento hospitalario debemos hacer?", options: { A: "Respiratorio.", B: "Entérico.", C: "A y B no son correctas.", D: "A y B son correctas." }, ans: "B" },
+      { id: 178, q: "Si el paciente no es contagioso y está aislado ¿Qué tipo / modalidad de aislamiento tiene?", options: { A: "Respiratorio.", B: "Directo", C: "Indirecto", D: "Protector." }, ans: "D" },
+      { id: 179, q: "¿Qué debemos emplear para evitar lesiones en la piel, producidas por el reiterado lavado de manos?", options: { A: "Crema protectora.", B: "Alcohol de 80 grados.", C: "Betadine.", D: "Ninguna es correcta." }, ans: "A" },
+      { id: 180, q: "En las infecciones urinarias, ¿Qué agente de infección nosocomial está más relacionado?", options: { A: "Streptococus epidermis.", B: "Enterococos faecalis.", C: "Ninguna es correcta", D: "A y la B son correctas." }, ans: "B" },
+      { id: 181, q: "¿Cómo se denomina el conjunto de técnicas utilizadas para la eliminación de artrópodos?:", options: { A: "Desinsectación.", B: "Lavado.", C: "Esterilización.", D: "Ninguna es correcta." }, ans: "A" },
+      { id: 182, q: "Los insecticidas más importantes en la práctica son:", options: { A: "Repelentes.", B: "Por contacto.", C: "Fumigantes.", D: "Todas son correctas." }, ans: "B" },
+      { id: 183, q: "Indica la respuesta incorrecta. Un buen desinfectante:", options: { A: "No es tóxico ni corrosivo.", B: "Deja brillante en el material.", C: "Es aquel que posee un espectro reducido de acción.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 184, q: "¿Qué destruye o elimina la esterilización?:", options: { A: "Gérmenes patógenos.", B: "Esporas.", C: "Resistencia y esporas.", D: "Todas son correctas." }, ans: "D" },
+      { id: 185, q: "¿Cada cuánto se limpia la habitación de un paciente?", options: { A: "Se limpia cuando se vaya el paciente.", B: "No se limpia.", C: "Cada semana.", D: "Cada día." }, ans: "D" },
+      { id: 186, q: "En la bolsa amarilla, ¿Qué tipo de ropa sucia se introduce?:", options: { A: "Ropa de cama solamente.", B: "Las toallas.", C: "Ropa muy mojada o muy manchada.", D: "Ropa limpia." }, ans: "C" },
+      { id: 187, q: "¿Qué agente transmite la sarna?", options: { A: "COVID 19", B: "Sarcopte scabiei.", C: "VHI (SIDA).", D: "Ninguna es correcta." }, ans: "B" },
+      { id: 188, q: "¿Cuál sería una vía de transmisión directa?", options: { A: "Transplacentaria.", B: "Por agua contaminada.", C: "Por fómites.", D: "Ninguna es correcta." }, ans: "A" },
+      { id: 189, q: "De las siguientes enfermedades transmisibles, ¿Cuál posee un grado muy bajo de contagiosidad?", options: { A: "Lepra", B: "COVID 19", C: "Gripe.", D: "Todas son correctas." }, ans: "A" },
+      { id: 190, q: "El agente causal de una enfermedad transmisible ¿Qué característica no cumple?", options: { A: "Se reproduce.", B: "Puede ser endógena y exógena.", C: "Es endógena.", D: "Es exógena." }, ans: "B" },
+      { id: 191, q: "La asociación con beneficios para agentes y huéspedes ¿a qué corresponde?", options: { A: "Comensalismo.", B: "Parasitismo.", C: "Simbiosis.", D: "Todos son correctas." }, ans: "C" },
+      { id: 192, q: "¿De qué fuente proceden las infecciones homólogas?:", options: { A: "Ninguna es correcta.", B: "Animales.", C: "Objetos.", D: "Personas." }, ans: "D" },
+      { id: 193, q: "Si queremos destruir a todos los microorganismos y esporas, ¿Qué método utilizaríamos?:", options: { A: "Limpieza con agua y jabón.", B: "Fumigación.", C: "Antisepsia.", D: "Esterilización." }, ans: "D" },
+      { id: 194, q: "Señale la opción incorrecta.", options: { A: "Se considera material crítico aquel que está en contacto con sangre o cavidades estériles.", B: "Se considera material no crítico un termómetro.", C: "El material semicrítico precisa desinfección de alto nivel.", D: "Un laringoscopio se considera material no crítico." }, ans: "D" },
+      { id: 195, q: "El material a esterilizar en la estufa Poupinel ¿Dónde se suele envolver?:", options: { A: "Bolsas de papel.", B: "Bolsas de aluminio.", C: "Bolsas de vidrio.", D: "No se envuelve." }, ans: "B" },
+      { id: 196, q: "El servicio de esterilización en un hospital, ¿Dónde suele estar situado?:", options: { A: "En planta baja o sótanos.", B: "Fuera del hospital.", C: "A la entrada del hospital.", D: "Siempre en la planta 5." }, ans: "A" },
+      { id: 197, q: "La caducidad del material esterilizado en las condiciones de triple barrera de cuánto es el tiempo:", options: { A: "No caduca.", B: "5 años.", C: "10 Días.", D: "3 meses." }, ans: "D" },
+      { id: 198, q: "La humedad en el lugar de almacenaje y conservación debe estar entre:", options: { A: "5-10%.", B: "10-20%.", C: "40-60%.", D: "No importa la humedad." }, ans: "C" },
+      { id: 199, q: "Señala la opción correcta. Las ventajas del autoclave es:", options: { A: "Medio de esterilización barato.", B: "Medio de esterilización sencillo.", C: "Todas son correctas.", D: "Es aplicable a una gran gama de materiales." }, ans: "C" },
+      { id: 200, q: "Temperatura más idónea del óxido de etileno cuando se emplea en esterilización.", options: { A: "-10°C", B: "5-10°C", C: "10-15°C", D: "55-60°C" }, ans: "D" },
+      { id: 201, q: "Son zonas corporales donde tomar la temperatura:", options: { A: "Solamente se considera válida la axilar.", B: "Es indiferente.", C: "Axilar, oral, umbilical.", D: "Axilar, bucal, ótica y rectal." }, ans: "D" },
+      { id: 202, q: "A la hora de realizar una valoración del sistema genitourinario, deberemos valorar. Señale la incorrecta:", options: { A: "Dificultad o dolor en la micción.", B: "Secreciones vaginales o uretrales.", C: "Ruidos intestinales.", D: "Distención vesical." }, ans: "C" },
+      { id: 203, q: "El material q vamos a esterilizar con glutaraldehídos al 2%, ¿Cuánto tiempo debe estar inmerso?", options: { A: "1 minuto.", B: "10 minutos.", C: "10 horas.", D: "3 días." }, ans: "B" },
+      { id: 204, q: "¿Dónde se colocan los indicadores colorimétricos como medio de control químico en la esterilización para comprobar que ha funcionado?:", options: { A: "Se colocan en zonas del interior de la autoclave difícil acceso.", B: "Se colocan en el exterior en forma de cinta autoadhesiva, dentro del paquete y en zonas de difícil acceso del autoclave.", C: "Se colocan en el exterior.", D: "No hace falta colocar nada." }, ans: "B" },
+      { id: 205, q: "¿Por qué se produce la menstruación?", options: { A: "Una deprivación hormonal.", B: "Una hipersecreción hipofisaria.", C: "Una hiposecreción hipofisaria.", D: "Todas son correctas." }, ans: "A" },
+      { id: 206, q: "¿Dónde se produce la fecundación normalmente?:", options: { A: "Ovarios.", B: "Trompas de Falopio.", C: "Cuerpo de útero.", D: "Todas son correctas." }, ans: "B" },
+      { id: 207, q: "En la lactancia materna ¿Qué hormona impide la ovulación?", options: { A: "LH.", B: "Progesterona.", C: "Prolactina.", D: "Todas son correctas." }, ans: "C" },
+      { id: 208, q: "¿Qué orina es mejor para hacer un test de embarazo?:", options: { A: "La primera orina después de desayunar.", B: "La última orina del día.", C: "La segunda orina antes de desayunar.", D: "La primera orina de la mañana." }, ans: "D" },
+      { id: 209, q: "¿Cuántas veces es recomendado que la gestante se bañe?", options: { A: "1 vez al día.", B: "1 vez a la semana.", C: "1 vez cada tres días.", D: "1 por la mañana y otra por la noche." }, ans: "A" },
+      { id: 210, q: "¿Qué suplemento es de uso frecuente en el embarazo?", options: { A: "Nada.", B: "Ácido Fólico.", C: "Miel.", D: "Ninguna es correcta." }, ans: "B" },
+      { id: 211, q: "Los vómitos y nauseas en la embarazada ¿A qué hormona se achaca?", options: { A: "Estrógenos.", B: "Progestágenos.", C: "Gonadotropina coriónica.", D: "Todas son correctas." }, ans: "C" },
+      { id: 212, q: "¿Cómo se llaman las contracciones uterinas propias del puerperio?", options: { A: "Amenorrea.", B: "Dismenorreas.", C: "Entuertos.", D: "Todas son correctas." }, ans: "C" },
+      { id: 213, q: "¿Cuándo aparecen los esfuerzos de pujos en el parto?", options: { A: "Antes de la dilatación.", B: "Con la rotura de la bolsa.", C: "Al final de la dilatación del cuello.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 214, q: "El parto que ocurre a las 37 semanas, se llama:", options: { A: "Parto prematuro.", B: "Parto postérmino.", C: "Ninguna es correcta.", D: "Parto a término." }, ans: "D" },
+      { id: 215, q: "¿Qué estructura ovárica da lugar a la liberación del ovulo?", options: { A: "Folículo de GRAAF.", B: "Cuerpo amarillo.", C: "Cuero albicas.", D: "Todas son correctas." }, ans: "A" },
+      { id: 216, q: "¿Qué método de diagnóstico de embarazo es el más frecuente?", options: { A: "Test de embarazo en saliva.", B: "Test de embarazo en el sudor.", C: "Test de embarazo en orina.", D: "Todas son correctas" }, ans: "C" },
+      { id: 217, q: "Se puede considerar, recién nacido...", options: { A: "Bebé de hasta 28 días de vida.", B: "1 año de vida.", C: "Todas son correctas", D: "Hasta los 3 meses de vida." }, ans: "A" },
+      { id: 218, q: "En la infancia, ¿Qué enfermedades son las que causan mayor número de hospitalizaciones?", options: { A: "Enfermedades del aparato locomotor.", B: "Enfermedades del aparato respiratorio.", C: "Enfermedades del aparato urinario.", D: "Enfermedades del aparato cardiovascular." }, ans: "B" },
+      { id: 219, q: "En la leche materna, ¿Qué sustancia es escasa y no cubre adecuadamente los requerimientos del lactante?", options: { A: "Los hidratos de carbono.", B: "Las proteínas.", C: "Hierro.", D: "Los lípidos." }, ans: "C" },
+      { id: 220, q: "Que neonatos son considerados prematuros extremos por su peso:", options: { A: "Neonatos de 2.500gr.", B: "Neonatos de 1.500gr.", C: "Neonatos de 2.000gr.", D: "Neonatos de 1000gr." }, ans: "D" },
+      { id: 221, q: "El baño del neonato, ¿Cuánto debe durar?", options: { A: "5-10 minutos.", B: "25-30 minutos.", C: "15-20 minutos.", D: "Todas son correctas." }, ans: "A" },
+      { id: 222, q: "La leche definitiva es más rica que el calostro en...", options: { A: "En proteínas.", B: "En lactosa.", C: "En vitaminas.", D: "En sodio." }, ans: "B" },
+      { id: 223, q: "¿Qué grado de humedad debe tener una incubadora?", options: { A: "10-20%.", B: "10-15%.", C: "50-60%.", D: "5-10%." }, ans: "C" },
+      { id: 224, q: "El tiempo máximo que debe guardar la leche materna en el frigorífico es de", options: { A: "15 días.", B: "3 días.", C: "3 meses.", D: "5 días." }, ans: "D" },
+      { id: 225, q: "¿En la alimentación complementaria, que tipo de alimento es el primero que se da?", options: { A: "Zumo de frutas.", B: "Puré de verduras con carne de ternera.", C: "Puré de frutas.", D: "Todas son correctas" }, ans: "A" },
+      { id: 226, q: "¿El reflejo de Moro, cuando desaparece normalmente?", options: { A: "Entre el tercer y cuarto mes.", B: "Entre el segundo y tercer mes.", C: "Entre los 15 días de vida y el primer mes.", D: "Ninguna es correcta." }, ans: "B" },
+      { id: 227, q: "¿Con que está relacionada la ictericia fisiológica?", options: { A: "Incompatibilidad Rh madre/neonato.", B: "Inmadurez renal del neonato.", C: "Inmadurez hepática del neonato.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 228, q: "La medida en un recién nacido estará en torno a:", options: { A: "30 cm.", B: "40 cm.", C: "45 cm.", D: "50 cm." }, ans: "D" },
+      { id: 229, q: "En la cicatrización de heridas que factores influyen:", options: { A: "Fármacos y nutrición", B: "Nutrición y obesidad.", C: "Obesidad.", D: "Fármacos, obesidad, y nutrición." }, ans: "D" },
+      { id: 230, q: "Señale lo que no debe hacerse con un paciente que presenta una herida grave:", options: { A: "No trasladar al paciente.", B: "Quitar los cuerpos extraños visibles, aunque estén profundos.", C: "No se debe tocar la herida", D: "A y B son correctas." }, ans: "D" },
+      { id: 231, q: "Todos son factores internos que influyen en la cicatrización de las heridas, menos:", options: { A: "La Humedad Ambiental", B: "Estrés.", C: "Estado nutricional.", D: "Sistema circulatorio." }, ans: "A" },
+      { id: 232, q: "Como se denominan las heridas producidas por objetos cortantes:", options: { A: "Heridas incisas.", B: "Heridas contusas.", C: "Heridas mixtas.", D: "Todas son correctas." }, ans: "A" },
+      { id: 233, q: "Cuando se hace evidente la infección de una herida:", options: { A: "Entre 2 y 11 días del postoperatorio.", B: "A los 15 días del postoperatorio.", C: "Entre 2 y 10 días del postoperatorio.", D: "Entre 3 y 7 días del postoperatorio." }, ans: "A" },
+      { id: 234, q: "¿Qué factor forma parte de la cicatrización de las heridas?", options: { A: "Sistema respiratorio.", B: "Huésped comprometido.", C: "Depresión", D: "Estrés." }, ans: "B" },
+      { id: 235, q: "Como se clasifican las fracturas abiertas:", options: { A: "Parcial y total.", B: "No se clasifican.", C: "Grado I. II. III.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 236, q: "Una Fractura abierta grado IV:", options: { A: "Es más grave, con lesión amplia de tejidos blandos y alto grado de contaminación.", B: "Es una herida abierta de menos de 2 cm de longitud.", C: "A y B son correctas.", D: "No existe el grado IV de fractura abierta." }, ans: "D" },
+      { id: 237, q: "Entre las fases de cicatrización de los huesos, se encuentra:", options: { A: "Osificación.", B: "Epifisaria.", C: "Oblicua.", D: "Ninguna es correcta." }, ans: "A" },
+      { id: 238, q: "Al omoplato se le conoce también con el nombre de:", options: { A: "Coxal.", B: "Escápula.", C: "Clavícula.", D: "Costilla" }, ans: "B" },
+      { id: 239, q: "¿Cómo se denomina el dedo gordo del pie?", options: { A: "Cuboides.", B: "Astrágalo.", C: "Hállux.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 240, q: "¿Qué es una fractura abierta?:", options: { A: "Es aquella que afecta a músculos y vísceras.", B: "Es la que no tiene posibilidad de tratamiento quirúrgico.", C: "Es aquella que perfora la piel y mucosas.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 241, q: "¿En qué etapa del enfermo terminal el paciente se vuelve poco tolerante e irascible y acusa injustamente a los demás de su situación?", options: { A: "Negación.", B: "Aceptación.", C: "Ira y rabia.", D: "Depresión." }, ans: "C" },
+      { id: 242, q: "¿Cuál de las siguientes actuaciones considerarías como una intervención paliativa de la enfermedad?", options: { A: "Extirpar un tumor que se expande a tejidos adyacentes.", B: "Proporcionar un medicamento para evitar el dolor ocasionado por la enfermedad.", C: "Reconstruir un pecho para mejorar la estética.", D: "Ninguna es correcta." }, ans: "B" },
+      { id: 243, q: "Cuando hablamos de utilización de medidas extraordinarias que no reportan ningún beneficio al enfermo, para prolongar su vida. Hablamos de:", options: { A: "Ortotanasia.", B: "Eutanasia.", C: "Distanasia.", D: "Todas son correctas." }, ans: "C" },
+      { id: 244, q: "Sobre los esputos, señale la respuesta correcta.", options: { A: "Los esputos son productos acumulados en el árbol pulmonar y que se expulsan acompañados de tos.", B: "La cantidad en 24/horas es muy pequeña en caso de bronquiectasias, tuberculosis, edemas pulmonares, etc.", C: "El color no depende de la cantidad de supuración que contenga.", D: "En ocasiones son masas líquidas en forma de tapones (de Dittrich)." }, ans: "A" },
+      { id: 245, q: "Las drogas se han convertido en un fenómeno social, que una persona consuma, o no, depende de...", options: { A: "De su personalidad.", B: "Sistema de valores.", C: "Ambiente donde reside.", D: "Todas son correctas." }, ans: "D" },
+      { id: 246, q: "El proceso del Duelo. De forma general, se puede distinguir en tres etapas, cual no es la correcta.", options: { A: "Shock e incredulidad.", B: "Regresión.", C: "Preocupación.", D: "Resolución de la pérdida." }, ans: "B" },
+      { id: 247, q: "¿Cuál de los siguientes trastornos mentales es más frecuente en la sociedad?", options: { A: "Paranoia.", B: "Esquizofrenia.", C: "Depresión", D: "Trastorno Bipolar." }, ans: "C" },
+      { id: 248, q: "En Canarias, los dispositivos sanitarios para la atención a la salud mental, se distribuyen en recursos ambulatorios y hospitalarios, cuál de los siguientes no es hospitalario.", options: { A: "Hospitales de día Infanto-Juveniles.", B: "Unidades de Media Estancia (UME).", C: "Unidades de internamiento Breve.", D: "Unidades clínicas y de rehabilitación de Salud Mental." }, ans: "A" },
+      { id: 249, q: "¿Qué edad está definida por la capacidad de mantener los roles personales y la integración social del individuo en la comunidad?", options: { A: "Cronológica.", B: "Psíquica.", C: "Fisiológica.", D: "Funcional." }, ans: "D" },
+      { id: 250, q: "Respecto a las modificaciones ligadas al proceso de envejecimiento No es cierto que:", options: { A: "La osteoporosis en la mujer se acelera más, en los dos primeros años después de la menopausia.", B: "Disminución del sentido del gusto.", C: "Pérdida de masa ósea.", D: "El riñón experimenta una pérdida de volumen (del 25 y 40%)." }, ans: "A" },
+      { id: 251, q: "Si queremos valorar la movilidad de un individuo, a través de la marcha y el equilibrio, hablamos de:", options: { A: "Escala de Lawton.", B: "Escala de Barthel.", C: "Escala de Tinetti.", D: "Índice de Kat." }, ans: "C" },
+      { id: 252, q: "En el inicio del ingreso de un paciente con indicios de un posible riesgo autolítico, antes de ser valorado por el servicio de psiquiatría, que no debemos hacer.", options: { A: "Transmitir mensajes no verbales de aceptación y respeto.", B: "Ser condescendiente.", C: "Centrarse en sus sentimientos.", D: "Empatizar, entender sus sentimientos." }, ans: "B" },
+      { id: 253, q: "Para generar una ulcera por presión (UPP) sería suficiente. Señala la correcta:", options: { A: "Presiones pequeñas mantenidas durante periodos de tiempo prolongado, como presiones elevadas mantenidas durante 4 horas.", B: "Presiones pequeñas mantenidas durante periodos de tiempo prolongado, como presiones elevadas mantenidas durante 2 horas.", C: "Presiones pequeñas mantenidas durante periodo de tiempo prolongado, como presiones elevadas durante 24 horas.", D: "Presiones pequeñas mantenidas durante periodo de tiempo prolongado, como presiones elevadas durante 8 horas." }, ans: "B" },
+      { id: 254, q: "El sistema de clasificación de las UPP en cuatro categorías se establece en base al alcance en profundidad de la lesión. A que categoría correspondería la pérdida total del espesor de los tejidos.", options: { A: "Categoría I.", B: "Categoría II.", C: "Categoría III.", D: "Categoría IV." }, ans: "D" },
+      { id: 255, q: "Las localizaciones de las UPP (ulceras por presión) debidas a Dispositivos sanitarios (DS) depende del juicio clínico de la enfermera y de las acciones de prevención. Cual de este dispositivo no causaría UPP en la Nariz.", options: { A: "Gafas Nasales.", B: "Sondas Nasogástricas.", C: "Drenajes.", D: "Mascarilla." }, ans: "C" },
+      { id: 256, q: "Las localizaciones más frecuentes de las UPP se corresponden con zonas de apoyo, zonas del cuerpo que soportan mayor presión. Si el paciente está en decúbito lateral, que zona no se localizaría UPP", options: { A: "Maléolos.", B: "Costillas.", C: "Orejas.", D: "Coxis." }, ans: "D" },
+      { id: 257, q: "Dentro de las medidas de prevención de UPP, cual no es correcta.", options: { A: "Control de humedad.", B: "Educación sanitaria.", C: "Gasto sanitario.", D: "Valoración y cuidados nutricionales." }, ans: "C" },
+      { id: 258, q: "Cuál de estos factores de riesgo en la aparición de UPP, no es un factor intrínseco:", options: { A: "Diabetes.", B: "Incontinencia Urinaria.", C: "Humedad.", D: "Inconsciencia" }, ans: "C" },
+      { id: 259, q: "La Escala Norton, mide el riesgo que tiene un paciente de padecer úlceras por presión UPP, que valoración de riesgo no es correcta.", options: { A: "De 10 a 12 riesgo alto.", B: "De 11 a 20 riesgo mínimo.", C: "De 5 a 9 riesgo muy alto.", D: "De 13 a 14 riesgo medio." }, ans: "B" },
+      { id: 260, q: "Para minimizar el efecto de la presión como causa de UPP, se recomienda considerar cuatro elementos, cuál de estos no es correcto.", options: { A: "Cambios posturales.", B: "Utilización de flotadores cuando el individuo esté en sedestación.", C: "Protección local ante la presión.", D: "Movilización." }, ans: "B" },
+      { id: 261, q: "En pacientes encamados por norma general se recomienda realizar cambios posturales siguiendo una rotación programada cada:", options: { A: "Cada 4 o 5 horas.", B: "Cada 8 Horas.", C: "Cada 2 o 3 horas.", D: "Cada 10 horas." }, ans: "C" },
+      { id: 262, q: "Cuál de estas fases, no forman parte del proceso de cicatrización de Las UPP", options: { A: "Inflamación.", B: "Epitelización.", C: "Exudado.", D: "Hemostasia." }, ans: "C" },
+      { id: 263, q: "Cual no es un método de obtención de una muestra de exudado para el cultivo de microorganimos.", options: { A: "Aspiración percutánea.", B: "Apósito.", C: "El frotis mediante hisopo.", D: "Biopsia tisular." }, ans: "B" },
+      { id: 264, q: "Los productos que generan unas condiciones óptimas que favorecen el cierre de heridas crónicas UPP, se basan en la cura en ambiente húmedo. Cual no es correcta.", options: { A: "Hidrocoloides.", B: "Apósito de Gasa.", C: "Hidrogeles.", D: "Hidrofibras gelificantes." }, ans: "B" },
+      { id: 265, q: "La situación que altera notablemente el orden normal de las cosas y provoca una trágica desproporción entre las necesidades y los medios se denomina:", options: { A: "Siniestro.", B: "Catástrofe.", C: "Accidente.", D: "Emergencia." }, ans: "B" },
+      { id: 266, q: "Cuando hablamos de quemaduras que pueden afectar a la parte superficial y profunda de la dermis hablamos de quemaduras de:", options: { A: "Tercer grado.", B: "Primer Grado.", C: "Cuarto Grado.", D: "Segundo Grado." }, ans: "D" },
+      { id: 267, q: "El primer parámetro que hay que valorar ante una situación de emergencia, que nos puede orientar sobre la gravedad del accidentado es:", options: { A: "Valoración de hemorragias internas.", B: "Valoración del nivel de conciencia.", C: "Valoración del politraumatismo.", D: "Valoración del color y temperatura de la piel." }, ans: "B" },
+      { id: 268, q: "Un carro de parada no contiene:", options: { A: "Pinzas de Magill.", B: "Pilas.", C: "Monitor Desfibrilador.", D: "Sonda Vesical." }, ans: "D" },
+      { id: 269, q: "Según la procedencia de la hemorragia se habla de:", options: { A: "Hemoptisis.", B: "Petequias.", C: "Epistaxis.", D: "Todas son correctas." }, ans: "D" },
+      { id: 270, q: "En un politraumatizado, el examen neurológico inicial debe incluir la inspección del tamaño y reactividad pupilar. Cual no pertenece a la clasificación pupilar por su tamaño:", options: { A: "Mioticas.", B: "Midriáticas.", C: "Reactivas.", D: "Medias." }, ans: "C" },
+      { id: 271, q: "Para valorar una quemadura, el primer factor a valorar es su extensión, para ello se utiliza la regla de los nueve, cuál de ellos no es correcto:", options: { A: "Extremidad inferior 18%.", B: "Genitales 1%.", C: "Tronco Posterior 18%.", D: "Cabeza y cuello 11%." }, ans: "D" },
+      { id: 272, q: "El shok distributivo o vasogénico, se debe a una mala distribución del flujo sanguíneo, cuál de ellos no lo es:", options: { A: "Shock neurogénico.", B: "Shock anafiláctico.", C: "Shock hemorrágico.", D: "Shok Séptico." }, ans: "C" },
+      { id: 273, q: "La sangre procedente del aparato digestivo, que es expulsada con el vómito se denomina:", options: { A: "Epistaxis.", B: "Melenas.", C: "Hematemesis.", D: "Hemoptisis." }, ans: "C" },
+      { id: 274, q: "La Activación precoz de los servicios de emergencia sanitaria, RCP Básica, Desfibrilación Precoz, Soporte vital básico. Son los cuatro eslabones que componen la:", options: { A: "Reanimación cardiopulmonar básica.", B: "Parada respiratoria.", C: "Cadena Supervivencia.", D: "Reanimación cardiopulmonar avanzada." }, ans: "C" },
+      { id: 275, q: "Existen distintos tipos de fracturas, cuál de ellas no lo es:", options: { A: "Fisura.", B: "Acortamiento.", C: "Patológica.", D: "Cerrada." }, ans: "B" },
+      { id: 276, q: "Se pueden realizar diferentes tipos de vendajes, teniendo en cuenta cómo se dispone la venda sobre la zona anatómica del cuerpo. Cual no es la correcta.", options: { A: "En Espiga", B: "En ocho", C: "Elásticas", D: "Espirales" }, ans: "C" },
+      { id: 277, q: "En qué País Europeo (1833) se crean los primeros Seguros Sociales que dan cobertura a los trabajadores.", options: { A: "Francia.", B: "España.", C: "Alemania.", D: "Ninguno es correcto." }, ans: "C" },
+      { id: 278, q: "Después de La Segunda Guerra Mundial en Europa sobre todo, empieza a desarrollarse el concepto de Seguridad Social, que en su campo de actuaciones recoge también.", options: { A: "La creación de los servicios médicos de empresa.", B: "La realización de las correspondientes inspecciones de trabajo.", C: "La protección social de los trabajadores.", D: "Todas son correctas." }, ans: "D" },
+      { id: 279, q: "En España la Norma básica que regula en la actualidad la materia de Prevención de Riesgos Laborales es la Ley.", options: { A: "Ley 31/1997, de 8 de noviembre, de Prevención de Riesgos Laborales.", B: "Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales.", C: "Ley 31/1995, de 5 de noviembre de Prevención de Riesgos Laborales.", D: "Ley 30/1995, de 5 de noviembre de Prevención de Riesgos Laborales." }, ans: "B" },
+      { id: 280, q: "Dentro de la diversificación de Higiene en el trabajo. Si hablamos de la identificación cualitativa y cuantitativa de los agentes nocivos, nos referimos a:", options: { A: "Higiene de campo.", B: "Higiene operativa.", C: "Higiene Analítica.", D: "Higiene Teórica." }, ans: "C" },
+      { id: 281, q: "Cuál de estos casos no se considera accidente de trabajo", options: { A: "Las enfermedades o defectos, padecidos con anterioridad por el trabajador que se agraven como consecuencia del accidente.", B: "Los que sean debido a dolo o a imprudencia del trabajador accidentado.", C: "Los que sufra el trabajador al ir o volver del lugar de trabajo.", D: "Los acaecidos en actos de salvamento y en otros de naturaleza análoga, cuando tengan conexión con el trabajo." }, ans: "B" },
+      { id: 282, q: "Los trabajadores de la salud deben utilizar por rutina los elementos de protección de barrera, cuando estén en contacto directo con sangre o fluidos corporales. Cuál de estos elementos no es de protección de barrera", options: { A: "Mascarillas.", B: "Guantes.", C: "Vacunas.", D: "Batas." }, ans: "C" },
+      { id: 283, q: "Para reducir al mínimo las lesiones producidas en el personal de la salud por pinchazos y cortes. Es necesario:", options: { A: "No encapsular agujas ni objetos cortantes.", B: "Los objetos punzantes, deberán ser depositados en contenedores apropiados con tapa de seguridad.", C: "Tomar precaución al utilizarlo y en el momento de limpieza y eliminación.", D: "Todas son correctas." }, ans: "D" },
+      { id: 284, q: "Conducta a seguir ante un accidente laboral con exposición a sangre y fluidos corporales contaminados. Cual no es exacta.", options: { A: "Lavarse cuidadosamente la herida con abundante agua y jabón.", B: "Ir al Centro de Salud.", C: "Comunicar inmediatamente la incidencia a supervisor.", D: "Comunicarlo a Medicina preventiva" }, ans: "B" },
+      { id: 285, q: "En el ámbito laboral se pueden distinguir variantes o modalidades de mobbing, cual es la correcta.", options: { A: "Mobbing horizontal.", B: "Mobbing ascendente.", C: "Mobbing descendente.", D: "Todas son correctas." }, ans: "D" },
+      { id: 286, q: "Una persona afectada por mobbing puede presentar diversos trastornos en su salud, cuál de estos no lo es.", options: { A: "Trastornos psicosomáticos.", B: "Ansiedad.", C: "Traumatismo.", D: "Depresión." }, ans: "C" },
+      { id: 287, q: "Cuál de las siguientes causas, no pertenece a las causas más importantes del síndrome del burnout (síndrome de quemado)", options: { A: "La Edad.", B: "Turnicidad.", C: "La psicoterapia.", D: "La profesión." }, ans: "C" },
+      { id: 288, q: "Con la Esterilización se produce la destrucción de todos los gérmenes, incluidos esporas bacterianas. Cual no es correcta", options: { A: "Autoclave.", B: "Calor Seco.", C: "Productos químicos.", D: "Óxido de Etileno." }, ans: "C" },
+      { id: 289, q: "El objetivo general de información sanitaria del Sistema Nacional de Salud será responder a las necesidades de los siguientes colectivos:", options: { A: "Ciudadanos.", B: "Organizaciones y Asociaciones en el ámbito Sanitario.", C: "Profesionales.", D: "Todas son correctas." }, ans: "D" },
+      { id: 290, q: "En los centros de atención primaria reciben desde administración la hoja de consulta diaria que incluye todos los pacientes que vamos a atender. ¿Qué dato no consta en esa hoja?", options: { A: "Numero de Historia.", B: "Estado civil.", C: "Edad y sexo.", D: "Motivo de la Consulta." }, ans: "B" },
+      { id: 291, q: "Dentro de los documentos clínicos de uso en Atención Primaria, el impreso, para dirigir a otros servicios o a otros centros sanitarios sería:", options: { A: "Historia de Enfermería.", B: "Impreso de citación.", C: "Impreso de solicitud de pruebas complementarias.", D: "Historia Médica." }, ans: "C" },
+      { id: 292, q: "Cuál de los siguientes no es un documento clínico de uso hospitalario:", options: { A: "Informe Médico de Urgencias.", B: "Registro de nacimiento.", C: "Impresos de consentimiento informado.", D: "Orden de tratamiento." }, ans: "B" },
+      { id: 293, q: "Las hojas de valoración del paciente, tiene dos partes, la recogida de datos y el registro de los mismos. Se debe realizar:", options: { A: "En las 4 horas primeras del ingreso.", B: "En las 12 horas primeras del ingreso.", C: "En las 10 horas primeras del ingreso.", D: "En las 24 horas del ingreso." }, ans: "D" },
+      { id: 294, q: "El documento donde deben anotarse las incidencias que se producen a lo largo del día en la asistencia al paciente es:", options: { A: "Hoja de Valoración de paciente.", B: "Informe de Alta de Enfermería.", C: "Observaciones de Enfermería.", D: "Todas son correctas." }, ans: "C" },
+      { id: 295, q: "La historia clínica en Atención Primaria es el documento fundamental de todo el sistema de registro. Incluye:", options: { A: "Área Social.", B: "Área Médica.", C: "Área Preventiva.", D: "Todas son correctas." }, ans: "D" },
+      { id: 296, q: "El código de la historia individual, en la Historia clínica está compuesto por ocho dígitos, cuál de estos no es correcto:", options: { A: "Tres últimas cifras del año de nacimiento", B: "Día del nacimiento.", C: "Iniciales de los dos apellidos.", D: "Mes de nacimiento." }, ans: "A" },
+      { id: 297, q: "La Persona que utiliza los servicios sanitarios de educación y promoción de la salud, de prevención de enfermedades y de información sanitaria. Se denomina:", options: { A: "Paciente.", B: "Médico Responsable.", C: "Usuario.", D: "Ninguna es correcta." }, ans: "C" },
+      { id: 298, q: "A la declaración escrita de un médico que dé fe del estado de salud de una persona en un determinado momento. Se le denomina:", options: { A: "Consentimiento Informado.", B: "Documentación clínica.", C: "Información clínica.", D: "Certificado Médico." }, ans: "D" },
+      { id: 299, q: "No es responsabilidad de la Unidad de Admisión del Hospital:", options: { A: "La recepción y registro de las urgencias.", B: "La recepción y citación de los pacientes para consultas externas.", C: "Llamar al médico de guardia.", D: "Recepción, formalización del ingreso y asignación de cama a los pacientes que van a ser hospitalizados." }, ans: "C" },
+      { id: 300, q: "Dentro de los documentos no clínicos. Están los intrahospitalarios, cual no pertenece a esta categoría:", options: { A: "Solicitud de Informe Médico.", B: "Solicitud de Dietas.", C: "Hoja de Seguimiento. Servicio de atención al usuario.", D: "Solicitud de pruebas complementarias." }, ans: "A" }
+    ];
+
+    // ==========================================
+    // ACCESO (nombre + contraseña)
+    // ==========================================
+    const LOGIN_USER = 'Yasmina';
+    const LOGIN_PASS = '1234';
+
+    function tryLogin() {
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value;
+      if (u.toLowerCase() === LOGIN_USER.toLowerCase() && p === LOGIN_PASS) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('login-error').classList.add('hidden');
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+        document.getElementById('login-pass').value = '';
+      }
+    }
+    document.getElementById('login-btn').addEventListener('click', tryLogin);
+    ['login-user', 'login-pass'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+    });
+    document.getElementById('login-user').focus();
+
+    
+    // Estado global de la sesión actual
+    let state = {
+      selectedCount: 50,
+      mode: 'exam', // 'study' | 'exam'
+      useTimer: true,
+      shuffleOptions: true,
+      questions: [], // Preguntas preparadas para este test
+      currentIndex: 0,
+      userAnswers: {}, // { index: 'A' | 'B' | 'C' | 'D' }
+      timerSeconds: 0,
+      timerInterval: null,
+      isFinished: false,
+      lastResults: null,
+      reviewFilter: 'all'
+    };
+
+    // Inicialización al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      updateSetupUI();
+    });
+
+    // Atajos de teclado en la pantalla de test
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('login-screen').classList.contains('hidden')) return;
+      if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+      if (!document.getElementById('custom-modal').classList.contains('hidden')) return;
+
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'ArrowRight') {
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        prevQuestion();
+      }
+    });
+
+    // ==========================================
+    // PANTALLA DE CONFIGURACIÓN
+    // ==========================================
+    function selectQuestionCount(num) {
+      state.selectedCount = num;
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        const val = parseInt(btn.dataset.count, 10);
+        if (val === num) {
+          btn.className = 'count-btn py-3 rounded-xl text-sm font-bold border-2 border-clinical-600 bg-clinical-50 text-clinical-700 transition';
+        } else {
+          btn.className = 'count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition';
+        }
+      });
+    }
+
+    function updateSetupUI() {
+      const modeVal = document.querySelector('input[name="examMode"]:checked').value;
+      state.mode = modeVal;
+
+      const cardStudy = document.getElementById('card-mode-study');
+      const cardExam = document.getElementById('card-mode-exam');
+
+      if (modeVal === 'study') {
+        cardStudy.className = 'relative flex items-start p-4 rounded-2xl border-2 cursor-pointer transition border-clinical-600 bg-clinical-50/40';
+        cardExam.className = 'relative flex items-start p-4 rounded-2xl border-2 cursor-pointer transition border-slate-200 hover:border-slate-300 bg-white';
+      } else {
+        cardExam.className = 'relative flex items-start p-4 rounded-2xl border-2 cursor-pointer transition border-clinical-600 bg-clinical-50/40';
+        cardStudy.className = 'relative flex items-start p-4 rounded-2xl border-2 cursor-pointer transition border-slate-200 hover:border-slate-300 bg-white';
+      }
+    }
+
+    // Algoritmo Fisher-Yates para barajado imparcial
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function prepareQuestionItem(rawQ, shuffleOpts) {
+      if (!shuffleOpts) {
+        return {
+          id: rawQ.id,
+          q: rawQ.q,
+          options: { ...rawQ.options },
+          ans: rawQ.ans
+        };
+      }
+      const keys = ['A', 'B', 'C', 'D'];
+      const shuffledKeys = shuffleArray(keys);
+      const newOptions = {};
+      let newCorrectKey = rawQ.ans;
+
+      keys.forEach((targetKey, idx) => {
+        const sourceKey = shuffledKeys[idx];
+        newOptions[targetKey] = rawQ.options[sourceKey];
+        if (sourceKey === rawQ.ans) {
+          newCorrectKey = targetKey;
+        }
+      });
+
+      return {
+        id: rawQ.id,
+        q: rawQ.q,
+        options: newOptions,
+        ans: newCorrectKey
+      };
+    }
+
+    function startTest(customQuestionIds = null) {
+      const orderVal = document.getElementById('select-order').value;
+      state.mode = document.querySelector('input[name="examMode"]:checked').value;
+      state.useTimer = true;
+      state.shuffleOptions = true;
+
+      let pool = [];
+
+      if (customQuestionIds && customQuestionIds.length > 0) {
+        pool = QUESTIONS_DB.filter(q => customQuestionIds.includes(q.id));
+        pool = shuffleArray(pool);
+      } else {
+        if (orderVal === 'random') {
+          pool = shuffleArray(QUESTIONS_DB);
+        } else if (orderVal === 'sequential') {
+          pool = [...QUESTIONS_DB];
+        } else if (orderVal === 'range-1-100') {
+          pool = QUESTIONS_DB.slice(0, 100);
+        } else if (orderVal === 'range-101-200') {
+          pool = QUESTIONS_DB.slice(100, 200);
+        } else if (orderVal === 'range-201-300') {
+          pool = QUESTIONS_DB.slice(200, 300);
+        } else if (orderVal === 'range-random-1-100') {
+          pool = shuffleArray(QUESTIONS_DB.slice(0, 100));
+        } else if (orderVal === 'range-random-101-200') {
+          pool = shuffleArray(QUESTIONS_DB.slice(100, 200));
+        } else if (orderVal === 'range-random-201-300') {
+          pool = shuffleArray(QUESTIONS_DB.slice(200, 300));
+        }
+        pool = pool.slice(0, Math.min(state.selectedCount, pool.length));
+      }
+
+      state.questions = pool.map(q => prepareQuestionItem(q, state.shuffleOptions));
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.timerSeconds = 0;
+      state.isFinished = false;
+
+      // Cambiar vistas
+      document.getElementById('view-setup').classList.add('hidden');
+      document.getElementById('view-results').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+      document.getElementById('btn-home-top').classList.remove('hidden');
+
+      // Badge modo
+      const modeBadge = document.getElementById('quiz-mode-badge');
+      if (state.mode === 'study') {
+        modeBadge.textContent = 'Modo Estudio';
+        modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        modeBadge.textContent = 'Simulacro Examen';
+        modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-clinical-100 text-clinical-800';
+      }
+
+      // Cronómetro
+      stopTimer();
+      const timerBox = document.getElementById('quiz-timer-box');
+      if (state.useTimer) {
+        timerBox.classList.remove('hidden');
+        document.getElementById('quiz-timer').textContent = '00:00';
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds++;
+          document.getElementById('quiz-timer').textContent = formatTime(state.timerSeconds);
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+      }
+
+      document.getElementById('quiz-total-idx').textContent = state.questions.length;
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60).toString().padStart(2, '0');
+      const s = (secs % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    // ==========================================
+    // RENDERIZADO DE PREGUNTAS Y NAVEGACIÓN
+    // ==========================================
+    function renderQuestion() {
+      const idx = state.currentIndex;
+      const item = state.questions[idx];
+      const total = state.questions.length;
+      const chosen = state.userAnswers[idx];
+
+      document.getElementById('quiz-current-idx').textContent = idx + 1;
+      document.getElementById('q-test-num').textContent = idx + 1;
+      document.getElementById('q-text').textContent = item.q;
+
+      // Barra de progreso
+      const pct = Math.round(((idx + 1) / total) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      // Render opciones A, B, C, D
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+
+      const keys = ['A', 'B', 'C', 'D'];
+      keys.forEach(letter => {
+        const text = item.options[letter];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(letter);
+
+        let cardStyle = 'border-slate-200 bg-white hover:border-clinical-400 hover:bg-clinical-50/30 text-slate-800';
+        let badgeStyle = 'bg-slate-100 text-slate-700 border-slate-200';
+        let statusIcon = '';
+
+        if (state.mode === 'study' && chosen) {
+          // Modo estudio con respuesta ya marcada: mostrar corrección inmediata
+          if (letter === item.ans) {
+            cardStyle = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500';
+            badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = `<svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+          } else if (letter === chosen && chosen !== item.ans) {
+            cardStyle = 'border-rose-400 bg-rose-50/80 text-rose-950 ring-1 ring-rose-400';
+            badgeStyle = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = `<svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+          } else {
+            cardStyle = 'border-slate-200 bg-slate-50/50 text-slate-500 opacity-75';
+          }
+        } else if (chosen === letter) {
+          // Modo simulacro seleccionado
+          cardStyle = 'border-clinical-600 bg-clinical-50/70 text-clinical-950 ring-1 ring-clinical-600';
+          badgeStyle = 'bg-clinical-600 text-white border-clinical-600';
+        }
+
+        btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 cursor-pointer ${cardStyle}`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl border flex items-center justify-center text-sm font-extrabold shrink-0 transition ${badgeStyle}">
+            ${letter}
+          </span>
+          <span class="flex-1 text-sm sm:text-base font-medium leading-snug">${escapeHTML(text)}</span>
+          ${statusIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Mensaje feedback en modo estudio
+      const feedbackBox = document.getElementById('study-feedback');
+      if (state.mode === 'study' && chosen) {
+        feedbackBox.classList.remove('hidden');
+        if (chosen === item.ans) {
+          feedbackBox.className = 'rounded-xl p-4 text-sm font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800 flex items-center gap-2.5';
+          feedbackBox.innerHTML = `
+            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>¡Respuesta correcta! Has marcado la opción ${item.ans}.</span>
+          `;
+        } else {
+          feedbackBox.className = 'rounded-xl p-4 text-sm font-semibold border border-rose-200 bg-rose-50 text-rose-800 flex items-center gap-2.5';
+          feedbackBox.innerHTML = `
+            <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>Respuesta incorrecta. La respuesta correcta es la <strong>${item.ans}</strong>.</span>
+          `;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Controles inferior
+      document.getElementById('btn-prev').disabled = idx === 0;
+      const nextLabel = document.getElementById('btn-next-label');
+      if (idx === total - 1) {
+        nextLabel.textContent = 'Finalizar';
+      } else {
+        nextLabel.textContent = 'Siguiente';
+      }
+
+    }
+
+    function selectOption(letter) {
+      const idx = state.currentIndex;
+      if (state.userAnswers[idx] === letter) {
+        // Tocar de nuevo la respuesta seleccionada la desmarca en cualquier modo.
+        delete state.userAnswers[idx];
+      } else {
+        state.userAnswers[idx] = letter;
+      }
+      renderQuestion();
+    }
+
+    function clearCurrentAnswer() {
+      const idx = state.currentIndex;
+      if (state.mode === 'study' && state.userAnswers[idx]) {
+        showToast('En Modo Estudio las preguntas ya corregidas no se pueden borrar');
+        return;
+      }
+      delete state.userAnswers[idx];
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        confirmFinishQuiz();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      renderQuestion();
+      // Si estamos en móvil con panel desplegado, cerrarlo suavemente
+      if (window.innerWidth < 1024) {
+        document.getElementById('nav-grid-panel').classList.add('hidden');
+      }
+    }
+
+    function toggleMobileGrid() {
+      const panel = document.getElementById('nav-grid-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function buildNavGrid() {
+      const container = document.getElementById('nav-grid-container');
+      container.innerHTML = '';
+
+      state.questions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `nav-item-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        container.appendChild(btn);
+      });
+
+      updateNavGrid();
+    }
+
+    function updateNavGrid() {
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById('nav-answered-count').textContent = `${answeredCount} / ${state.questions.length} respondidas`;
+
+      state.questions.forEach((item, idx) => {
+        const btn = document.getElementById(`nav-item-${idx}`);
+        if (!btn) return;
+
+        const chosen = state.userAnswers[idx];
+        const isCurrent = idx === state.currentIndex;
+  
+        let classes = 'h-9 rounded-lg text-xs font-bold flex items-center justify-center transition cursor-pointer ';
+
+        if (state.mode === 'study' && chosen) {
+          if (chosen === item.ans) {
+            classes += 'bg-emerald-500 text-white ';
+          } else {
+            classes += 'bg-rose-500 text-white ';
+          }
+        } else if (chosen) {
+          classes += 'bg-clinical-600 text-white ';
+        } else {
+          classes += 'bg-slate-100 text-slate-700 hover:bg-slate-200 ';
+        }
+
+        if (isCurrent) {
+          classes += 'ring-2 ring-offset-1 ring-slate-900 scale-105 ';
+        }
+
+        btn.className = classes;
+      });
+    }
+
+    // ==========================================
+    // FINALIZACIÓN Y CÁLCULO DE RESULTADOS
+    // ==========================================
+    function confirmFinishQuiz() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const blank = total - answered;
+
+      const msg = blank > 0
+        ? `Has respondido ${answered} de ${total} preguntas (quedan ${blank} en blanco). ¿Deseas corregir el examen ahora?`
+        : `Has respondido todas las ${total} preguntas. ¿Deseas finalizar y ver tus resultados?`;
+
+      showModal('Corregir Examen', msg, () => {
+        finishQuiz();
+      });
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      state.isFinished = true;
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+      const failedIdsThisTest = [];
+
+      state.questions.forEach((item, idx) => {
+        const chosen = state.userAnswers[idx];
+        if (!chosen) {
+          blank++;
+        } else if (chosen === item.ans) {
+          correct++;
+        } else {
+          wrong++;
+          failedIdsThisTest.push(item.id);
+        }
+      });
+
+      state.lastResults = {
+        correct,
+        wrong,
+        blank,
+        total: state.questions.length,
+        failedIds: failedIdsThisTest
+      };
+
+      // Mostrar pantalla de resultados
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-results').classList.remove('hidden');
+
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-blank').textContent = blank;
+      document.getElementById('res-total').textContent = state.questions.length;
+
+
+      const modeText = state.mode === 'study' ? 'Modo Estudio' : 'Modo Simulacro';
+      const timeText = `Tiempo empleado: ${formatTime(state.timerSeconds)} · `;
+      document.getElementById('res-subtitle').textContent = `${timeText}${modeText}`;
+
+      recalculateResultsGrade();
+
+      // Botón repetir falladas
+      const retryBtn = document.getElementById('btn-retry-failed');
+      document.getElementById('btn-retry-count').textContent = failedIdsThisTest.length;
+      if (failedIdsThisTest.length === 0) {
+        retryBtn.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+      }
+
+      filterReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function recalculateResultsGrade() {
+      if (!state.lastResults) return;
+      const { correct, wrong, total } = state.lastResults;
+      const gradeOver10 = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+      const gradeEl = document.getElementById('res-grade');
+      gradeEl.textContent = gradeOver10;
+
+      if (parseFloat(gradeOver10) >= 5.0) {
+        gradeEl.className = 'text-3xl sm:text-4xl font-extrabold text-emerald-600';
+      } else {
+        gradeEl.className = 'text-3xl sm:text-4xl font-extrabold text-rose-600';
+      }
+    }
+
+    function filterReview(filterType) {
+      state.reviewFilter = filterType;
+      // Actualizar estilos pestañas
+      document.querySelectorAll('.review-filter').forEach(btn => {
+        btn.className = 'review-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      });
+      const activeBtn = document.getElementById(`filter-${filterType}`);
+      if (activeBtn) {
+        activeBtn.className = 'review-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
+      }
+
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      let shownCount = 0;
+
+      state.questions.forEach((item, idx) => {
+        const chosen = state.userAnswers[idx];
+        const isCorrect = chosen === item.ans;
+        const isBlank = !chosen;
+        const isWrong = !isBlank && !isCorrect;
+
+        if (filterType === 'correct' && !isCorrect) return;
+        if (filterType === 'wrong' && !isWrong) return;
+        if (filterType === 'blank' && !isBlank) return;
+
+        shownCount++;
+
+        let statusBadge = '';
+        let borderClass = '';
+        if (isCorrect) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Acertada</span>`;
+          borderClass = 'border-emerald-200/80';
+        } else if (isBlank) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">En blanco</span>`;
+          borderClass = 'border-slate-200';
+        } else {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Fallada</span>`;
+          borderClass = 'border-rose-200/80';
+        }
+
+        const optionsHtml = ['A', 'B', 'C', 'D'].map(letter => {
+          let rowStyle = 'bg-slate-50/70 text-slate-600 border-slate-100';
+          let tag = '';
+
+          if (letter === item.ans) {
+            rowStyle = 'bg-emerald-50 text-emerald-950 border-emerald-300 font-semibold';
+            tag = `<span class="text-[11px] font-bold text-emerald-700 ml-auto shrink-0">✓ Correcta</span>`;
+          } else if (letter === chosen && chosen !== item.ans) {
+            rowStyle = 'bg-rose-50 text-rose-950 border-rose-300 font-semibold';
+            tag = `<span class="text-[11px] font-bold text-rose-700 ml-auto shrink-0">✕ Tu respuesta</span>`;
+          }
+
+          const selectedMarker = letter === item.ans ? ' · correcta actual' : '';
+          return `
+            <button type="button" onclick="setCorrectAnswer(${idx}, '${letter}')" aria-label="Marcar opción ${letter} como correcta${selectedMarker}" title="Pulsa para marcar como respuesta correcta"
+              class="w-full text-left p-2.5 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${rowStyle} hover:ring-2 hover:ring-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+              <span class="font-extrabold">${letter})</span>
+              <span class="flex-1">${escapeHTML(item.options[letter])}</span>
+              ${tag || '<span class="text-[11px] font-semibold text-clinical-700 ml-auto shrink-0">Marcar correcta</span>'}
+            </button>
+          `;
+        }).join('');
+
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-2xl border ${borderClass} bg-white space-y-3`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-400">Pregunta ${idx + 1}</span>
+            ${statusBadge}
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900">${escapeHTML(item.q)}</p>
+          <div class="space-y-2 pt-1">
+            ${optionsHtml}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 text-slate-400 text-sm">
+            No hay preguntas que coincidan con este filtro.
+          </div>
+        `;
+      }
+    }
+
+    function setCorrectAnswer(questionIndex, letter) {
+      const item = state.questions[questionIndex];
+      if (!item || !item.options[letter] || item.ans === letter) return;
+
+      item.ans = letter;
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+      const failedIds = [];
+
+      state.questions.forEach((question, idx) => {
+        const chosen = state.userAnswers[idx];
+        if (!chosen) blank++;
+        else if (chosen === question.ans) correct++;
+        else {
+          wrong++;
+          failedIds.push(question.id);
+        }
+      });
+
+      state.lastResults = { correct, wrong, blank, total: state.questions.length, failedIds };
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-blank').textContent = blank;
+      recalculateResultsGrade();
+      filterReview(state.reviewFilter || 'all');
+      showToast(`Respuesta correcta actualizada a ${letter}. Resultado recalculado.`);
+    }
+
+    function confirmReturnHome() {
+      const quizVisible = !document.getElementById('view-quiz').classList.contains('hidden');
+      if (quizVisible && !state.isFinished) {
+        showModal(
+          'Salir del test en curso',
+          'Si vuelves al inicio se perderá el progreso de este test. ¿Deseas salir?',
+          () => returnToSetup()
+        );
+      } else {
+        returnToSetup();
+      }
+    }
+
+    function returnToSetup() {
+      stopTimer();
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-results').classList.add('hidden');
+      document.getElementById('view-setup').classList.remove('hidden');
+      document.getElementById('btn-home-top').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // UTILIDADES UI (MODAL Y TOAST)
+    // ==========================================
+    function showModal(title, message, onConfirm) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+
+      const btnCancel = document.getElementById('modal-cancel');
+      const btnConfirm = document.getElementById('modal-confirm');
+
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      btnCancel.onclick = closeModal;
+      btnConfirm.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    let toastTimeout = null;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
