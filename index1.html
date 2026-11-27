@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Oposición TCAE - Servicio Canario de la Salud (300 Preguntas)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#f2f7fc',
+              100: '#e2eef9',
+              200: '#c3ddf3',
+              300: '#92c3ea',
+              400: '#58a3dd',
+              500: '#2b84cb',
+              600: '#1668ac',
+              700: '#12538c',
+              800: '#134674',
+              900: '#143b61',
+              950: '#0d2640',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --surface-bg: #f6f8fb;
+      --surface-card: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.05);
+      --shadow-elevated: 0 12px 32px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--surface-bg);
+      background-image:
+        radial-gradient(1100px 480px at 0% -10%, rgba(22, 104, 172, 0.07), transparent 65%),
+        radial-gradient(900px 440px at 100% 0%, rgba(13, 148, 136, 0.05), transparent 60%);
+      background-attachment: fixed;
+      color: #0f172a;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    h1, h2, h3, #res-grade {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Scrollbar refinado */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Superficies y elevación profesional */
+    .shadow-xs {
+      box-shadow: var(--shadow-card);
+    }
+
+    header {
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      background-color: rgba(255, 255, 255, 0.86) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+    }
+
+    section > div.bg-white,
+    section .bg-white.rounded-2xl {
+      border-radius: 1.25rem;
+      border-color: var(--border-subtle);
+    }
+
+    /* Transiciones suaves */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.975); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    #view-setup, #view-quiz, #view-results {
+      animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    #login-screen > div {
+      animation: pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+      box-shadow: 0 24px 60px -12px rgba(7, 20, 38, 0.45);
+    }
+    .animate-fade-in {
+      animation: pop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Tarjetas de opción en el cuestionario */
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -4px rgba(18, 83, 140, 0.12);
+    }
+    .option-card:active {
+      transform: scale(0.996);
+    }
+
+    /* Controles interactivos */
+    button:not(:disabled),
+    label.cursor-pointer {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    button:not(:disabled):not(.option-card):hover {
+      transform: translateY(-1px);
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Tipografía y elementos clave */
+    #q-text {
+      line-height: 1.52;
+      letter-spacing: -0.015em;
+    }
+    #quiz-progress-bar {
+      box-shadow: 0 0 12px rgba(22, 104, 172, 0.32);
+    }
+    #res-grade {
+      font-size: 2.85rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    #quiz-timer, #quiz-current-idx, #quiz-total-idx, #res-correct, #res-wrong, #res-blank, #res-total {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inputs y selects limpios */
+    input, select {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus {
+      box-shadow: 0 0 0 3.5px rgba(22, 104, 172, 0.14);
+    }
+
+    /* Hero Banner con trama sutil profesional */
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 88% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 12% 110%, rgba(56, 189, 248, 0.18) 0%, transparent 50%),
+        linear-gradient(125deg, #0d2640 0%, #12538c 55%, #1668ac 100%);
+    }
+
+    footer {
+      background: transparent !important;
+      border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+    }
+
+    @media (max-width: 640px) {
+      .option-card:hover { transform: none; }
+    }
+
+    /* Optimización móvil */
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+    button, select, input { touch-action: manipulation; }
+    @media (max-width: 640px) {
+      main { padding-left: 12px !important; padding-right: 12px !important; padding-top: 16px !important; }
+      header > div { min-height: 60px; height: auto !important; padding-top: 8px; padding-bottom: 8px; gap: 8px; }
+      header h1 { font-size: 14px; }
+      #login-screen { padding: 14px; }
+      #login-screen > div { padding: 24px 20px; border-radius: 22px; }
+      #view-setup > div:first-child { padding: 22px 18px; border-radius: 18px; }
+      #view-setup h2 { font-size: 24px; line-height: 1.18; }
+      #view-setup .bg-white.rounded-2xl { padding: 16px !important; }
+      #view-setup .grid.grid-cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #view-quiz > .bg-white:first-child { padding: 12px; }
+      #view-quiz > .bg-white:first-child > div:first-child { align-items: flex-start; }
+      #view-quiz > .bg-white:first-child > div:first-child > div:last-child {
+        width: 100%; display: grid; grid-template-columns: auto auto minmax(0, 1fr);
+        gap: 8px; align-items: center;
+      }
+      #view-quiz > .bg-white:first-child button { min-height: 42px; justify-content: center; }
+      #view-quiz > .grid { gap: 14px; }
+      #view-quiz .lg\\:col-span-8 { padding: 17px 14px !important; border-radius: 18px; }
+      #q-text { font-size: 17.5px; line-height: 1.5; overflow-wrap: anywhere; }
+      #q-options { gap: 10px; }
+      .option-card { min-height: 54px; padding: 13px !important; align-items: flex-start; }
+      .option-card > span { line-height: 1.45; }
+      #study-feedback { line-height: 1.5; }
+      #btn-prev, #btn-next { min-height: 46px; padding-left: 14px; padding-right: 14px; }
+      #btn-clear-answer { padding: 10px 6px; }
+      #nav-grid-panel { position: static !important; padding: 14px !important; margin-bottom: 4px; }
+      #nav-grid-container { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; max-height: 230px; }
+      #nav-grid-container button { min-height: 38px; }
+      #view-results > .bg-white { padding: 17px !important; }
+      #res-grade { font-size: 2.4rem; }
+      #view-results .review-filter { padding: 9px 10px; white-space: nowrap; }
+      #view-results .inline-flex.p-1 { max-width: 100%; overflow-x: auto; }
+      #review-list { overflow-wrap: anywhere; }
+      #toast { left: 12px; right: 12px; bottom: 12px; }
+      #toast > div { justify-content: center; }
+      footer { padding: 16px 0; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      #view-quiz > .bg-white:first-child > div:first-child > div:last-child {
+        grid-template-columns: 1fr 1fr;
+      }
+      #view-quiz > .bg-white:first-child > div:first-child > div:last-child button:last-child {
+        grid-column: 1 / -1;
+      }
+      #nav-grid-container { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-clinical-100 selection:text-clinical-900">
+
+  <!-- PANTALLA DE ACCESO -->
+  <div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center hero-pattern p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-8 sm:p-9 space-y-6 border border-white/20">
+      <div class="text-center space-y-2.5">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-clinical-600 to-clinical-900 flex items-center justify-center text-white shadow-lg shadow-clinical-900/25 ring-4 ring-clinical-50">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+        </div>
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-clinical-600 mb-1">Portal de Preparación</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Oposición TCAE · SCS</h2>
+        </div>
+        <p class="text-sm text-slate-500">Introduce tus credenciales para acceder</p>
+      </div>
+      <div class="space-y-4 pt-1">
+        <div>
+          <label for="login-user" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nombre</label>
+          <input id="login-user" type="text" autocomplete="username" placeholder="Usuario" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white px-4 py-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-clinical-600 focus:outline-none" />
+        </div>
+        <div>
+          <label for="login-pass" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Contraseña</label>
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white px-4 py-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-clinical-600 focus:outline-none" />
+        </div>
+        <p id="login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200/80 rounded-lg px-3 py-2">Nombre o contraseña incorrectos</p>
+        <button id="login-btn" type="button" class="w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-clinical-700 to-clinical-600 hover:from-clinical-800 hover:to-clinical-700 text-white font-bold text-sm shadow-md shadow-clinical-700/20 transition cursor-pointer">Acceder a la plataforma</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="bg-white sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3.5 cursor-pointer group" onclick="confirmReturnHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-clinical-600 to-clinical-900 flex items-center justify-center text-white shadow-sm shadow-clinical-900/20 group-hover:scale-[1.03] transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-[17px] font-extrabold text-slate-900 tracking-tight leading-tight">Oposición TCAE · SCS</h1>
+          <p class="text-xs text-slate-500 hidden sm:block font-medium">Repertorio Definitivo Oficial · Servicio Canario de la Salud</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span id="header-badge" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100/90 text-slate-700 border border-slate-200/80">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20"></span>
+          300 Preguntas Oficiales
+        </span>
+        <button id="btn-home-top" onclick="confirmReturnHome()" class="hidden inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-clinical-700 bg-white hover:bg-clinical-50 border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span>Inicio</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES / MODAL PERSONALIZADO -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200/80 animate-fade-in">
+      <div class="flex items-start gap-3.5">
+        <div id="modal-icon" class="w-10 h-10 rounded-xl bg-clinical-50 border border-clinical-200/70 text-clinical-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900">Confirmar acción</h3>
+          <p id="modal-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">¿Estás seguro?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="modal-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button id="modal-confirm" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-clinical-600 hover:bg-clinical-700 shadow-sm transition cursor-pointer">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE AVISO RÁPIDO -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900/95 backdrop-blur-md text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-text">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+
+    <!-- ==========================================
+         PANTALLA 1: CONFIGURACIÓN DEL TEST
+    =========================================== -->
+    <section id="view-setup" class="space-y-6">
+      <!-- Banner de bienvenida -->
+      <div class="hero-pattern rounded-2xl p-6 sm:p-9 text-white shadow-lg shadow-clinical-900/15 relative overflow-hidden border border-white/10">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 border border-white/15 text-xs font-semibold tracking-wide uppercase mb-3.5 text-clinical-100">
+            Servicio Canario de la Salud · Auxiliar de Enfermería
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Entrenador Oficial de Oposición</h2>
+          <p class="text-clinical-100/90 text-sm sm:text-base mt-2.5 leading-relaxed">
+            Practica con las <strong class="text-white font-semibold">300 preguntas definitivas</strong> del proceso selectivo. Configura tests aleatorios o por bloques temáticos con evaluación inmediata o tipo examen.
+          </p>
+        </div>
+        <div class="hidden lg:flex items-center justify-center absolute right-9 top-1/2 -translate-y-1/2 w-28 h-28 rounded-2xl bg-white/8 border border-white/10 backdrop-blur-xs">
+          <svg class="w-14 h-14 text-white/85" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tarjeta informativa -->
+      <div class="grid grid-cols-1 gap-4">
+        <div class="bg-white rounded-2xl p-5 sm:px-6 border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-clinical-50 border border-clinical-100 text-clinical-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Batería Oficial Verificada</p>
+              <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">300 <span class="text-sm font-medium text-slate-500">preguntas oficiales disponibles</span></p>
+            </div>
+          </div>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-bold">
+            Temario Completo
+          </span>
+        </div>
+      </div>
+
+      <!-- Formulario de configuración -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-7">
+        <div class="pb-4 border-b border-slate-100">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Configura tu sesión de estudio</h3>
+          <p class="text-sm text-slate-500 mt-1">Personaliza el modo de corrección, el número de preguntas y el criterio de selección.</p>
+        </div>
+
+        <!-- 1. Modo de Examen -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">1. Modo de Examen</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="relative flex items-start p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition border-clinical-600 bg-clinical-50/40" id="card-mode-study">
+              <input type="radio" name="examMode" value="study" class="sr-only" onchange="updateSetupUI()" />
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100/90 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Modo Estudio (Corrección inmediata)</span>
+                  <span class="block text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    Al pulsar una respuesta verás al instante si has acertado (verde) o fallado (rojo). Ideal para memorizar.
+                  </span>
+                </div>
+              </div>
+            </label>
+
+            <label class="relative flex items-start p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition border-clinical-600 bg-clinical-50/40" id="card-mode-exam">
+              <input type="radio" name="examMode" value="exam" checked class="sr-only" onchange="updateSetupUI()" />
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-clinical-100 text-clinical-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Modo Simulacro de Examen</span>
+                  <span class="block text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    No muestra los resultados hasta que pulses "Corregir Examen". Incluye cronómetro y nota sobre 10.
+                  </span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. Origen y Orden de Preguntas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <label for="select-order" class="block text-xs font-bold uppercase tracking-wider text-slate-500">2. Selección y Orden</label>
+            <select id="select-order" onchange="updateSetupUI()" class="w-full rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white px-4 py-3 text-sm font-semibold text-slate-800 focus:border-clinical-600 focus:outline-none cursor-pointer">
+              <option value="random">Aleatorio (Todas las 300 preguntas barajadas)</option>
+              <option value="sequential">Secuencial (En orden oficial del 1 al 300)</option>
+              <option value="range-1-100">Bloque 1: Preguntas 1 a 100 (Secuencial)</option>
+              <option value="range-101-200">Bloque 2: Preguntas 101 a 200 (Secuencial)</option>
+              <option value="range-201-300">Bloque 3: Preguntas 201 a 300 (Secuencial)</option>
+              <option value="range-random-1-100">Bloque 1: Preguntas 1 a 100 (Aleatorias)</option>
+              <option value="range-random-101-200">Bloque 2: Preguntas 101 a 200 (Aleatorias)</option>
+              <option value="range-random-201-300">Bloque 3: Preguntas 201 a 300 (Aleatorias)</option>
+            </select>
+          </div>
+
+          <!-- 3. Cantidad de preguntas -->
+          <div class="space-y-3" id="container-count">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">3. Número de Preguntas del Test</label>
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" data-count="10" onclick="selectQuestionCount(10)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">10</button>
+              <button type="button" data-count="25" onclick="selectQuestionCount(25)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">25</button>
+              <button type="button" data-count="50" onclick="selectQuestionCount(50)" class="count-btn py-3 rounded-xl text-sm font-bold border-2 border-clinical-600 bg-clinical-50 text-clinical-700 transition">50</button>
+              <button type="button" data-count="100" onclick="selectQuestionCount(100)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">100</button>
+              <button type="button" data-count="300" onclick="selectQuestionCount(300)" class="count-btn py-3 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">300</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opciones adicionales -->
+        <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4">
+          <button onclick="startTest()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-to-r from-clinical-700 to-clinical-600 hover:from-clinical-800 hover:to-clinical-700 text-white font-bold text-sm sm:text-base shadow-md shadow-clinical-700/20 transition cursor-pointer">
+            <span>Comenzar Test Ahora</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 2: REALIZACIÓN DEL TEST
+    =========================================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Barra superior de progreso y estado -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="quiz-mode-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              Modo Estudio
+            </span>
+            <span class="text-sm font-semibold text-slate-600">
+              Pregunta <span id="quiz-current-idx" class="text-clinical-700 font-extrabold">1</span> de <span id="quiz-total-idx" class="font-bold text-slate-800">25</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Cronómetro -->
+            <div id="quiz-timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/90 border border-slate-200/70 text-slate-700 text-xs sm:text-sm font-mono font-bold">
+              <svg class="w-4 h-4 text-clinical-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="quiz-timer">00:00</span>
+            </div>
+            <!-- Botón finalizar -->
+            <button onclick="confirmFinishQuiz()" class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer">
+              Corregir Examen
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-clinical-600 to-teal-500 rounded-full transition-all duration-300" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta Pregunta -->
+      <div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-8 space-y-6">
+          <!-- Metadatos de la pregunta -->
+          <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-clinical-50 border border-clinical-100 text-clinical-700 text-xs font-bold tracking-wide">
+              Pregunta <span id="q-test-num">1</span>
+            </span>
+          </div>
+
+          <!-- Enunciado -->
+          <div>
+            <h2 id="q-text" class="text-lg sm:text-[21px] font-bold text-slate-900 leading-snug">
+              Cargando enunciado...
+            </h2>
+          </div>
+
+          <!-- Opciones A, B, C, D -->
+          <div id="q-options" class="space-y-3">
+            <!-- Generado dinámicamente por JS -->
+          </div>
+
+          <!-- Feedback inmediato en modo estudio -->
+          <div id="study-feedback" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+
+          <!-- Botonera inferior de navegación -->
+          <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Anterior</span>
+            </button>
+            <button id="btn-next" onclick="nextQuestion()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-clinical-600 hover:bg-clinical-700 text-white font-bold text-sm shadow-sm shadow-clinical-600/20 transition cursor-pointer">
+              <span id="btn-next-label">Siguiente</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 3: RESULTADOS Y ESTADÍSTICAS
+    =========================================== -->
+    <section id="view-results" class="hidden space-y-6">
+      <!-- Cabecera de nota y resumen -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div>
+            <span id="res-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-clinical-50 border border-clinical-200/70 text-clinical-700 mb-2.5">
+              Resultado del Examen
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Resumen de Calificación</h2>
+            <p id="res-subtitle" class="text-sm text-slate-500 mt-1.5 font-medium">Tiempo empleado: 04m 12s · Modalidad Simulacro</p>
+          </div>
+
+          <!-- Nota sobre 10 -->
+          <div class="flex items-center gap-4 bg-slate-50/90 px-6 py-4 rounded-2xl border border-slate-200/80">
+            <div class="text-left md:text-right">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Nota Final (sobre 10)</span>
+              <span id="res-grade" class="text-3xl sm:text-4xl font-extrabold text-clinical-700 mt-1 block">8.50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desglose numérico -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 pt-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200/70">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Aciertos</span>
+            <p id="res-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1.5">0</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/60 border border-rose-200/70">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Fallos</span>
+            <p id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-800 mt-1.5">0</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">En Blanco</span>
+            <p id="res-blank" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1.5">0</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-clinical-50/60 border border-clinical-200/70">
+            <span class="text-xs font-bold uppercase tracking-wider text-clinical-700">Total Preguntas</span>
+            <p id="res-total" class="text-2xl sm:text-3xl font-extrabold text-clinical-900 mt-1.5">0</p>
+          </div>
+        </div>
+
+        <!-- Botón Nuevo Test -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2.5 w-full sm:w-auto sm:ml-auto">
+            <button onclick="returnToSetup()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-clinical-600 hover:bg-clinical-700 text-white text-sm font-bold shadow-sm shadow-clinical-600/20 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+              <span>Nuevo Test</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revisión detallada de preguntas -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Revisión Detallada de Preguntas</h3>
+            <p class="text-xs text-slate-500 mt-1">Consulta el desglose completo de tus respuestas y las opciones correctas.</p>
+          </div>
+
+          <!-- Filtros de revisión -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/60 self-start">
+            <button onclick="filterReview('all')" id="filter-all" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+              Todas
+            </button>
+            <button onclick="filterReview('correct')" id="filter-correct" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Correctas
+            </button>
+            <button onclick="filterReview('wrong')" id="filter-wrong" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Falladas
+            </button>
+            <button onclick="filterReview('blank')" id="filter-blank" class="review-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              En Blanco
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Tarjetas de revisión generadas por JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-medium">
+      <p>Repertorio Definitivo de Preguntas · Categoría Auxiliar de Enfermería (Servicio Canario de la Salud)</p>
+      <p class="text-slate-400">300 Preguntas Oficiales Verificadas</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * BASE DE DATOS COMPLETA: 300 PREGUNTAS OFICIALES DEL REPERTORIO DEFINITIVO
+     * CATEGORÍA: AUXILIAR DE ENFERMERÍA (LABORAL) - SERVICIO CANARIO DE LA SALUD
+     */
+    const QUESTIONS_DB = [
+      { id: 1, q: "¿Cuál es la Ley de Prevención de Riesgos Laborales?", options: { A: "Ley 31/1995, de 6 de noviembre.", B: "Ley 13/1995, de 8 de noviembre.", C: "Ley 31/1995, de 8 de noviembre.", D: "Ley 31/1996, de 6 noviembre." }, ans: "C" },
+      { id: 2, q: "¿Qué artículo de la Constitución Española configura el soporte básico en que se asienta la Ley de Prevención de Riesgos Laborales?", options: { A: "Artículo 40.2.", B: "Artículo 43.1.", C: "Artículo 42.1.", D: "Artículo 41.2." }, ans: "A" },
+      { id: 3, q: "En relación al artículo 40.2 de la Constitución Española, señala la afirmación correcta:", options: { A: "Encomienda a los poderes públicos velar por la seguridad e higiene en el trabajo.", B: "Este mandato conlleva la necesidad de desarrollar una política de protección de la salud de los trabajadores.", C: "Encuentra en la Ley de Prevención de Riesgos Laborales su pilar fundamental.", D: "Todas las respuestas son correctas." }, ans: "D" },
+      { id: 4, q: "Señala cuál es una de las principales novedades de la Ley 31/1995 de Prevención de Riesgos Laborales:", options: { A: "Solamente posee carácter de legislación laboral.", B: "Se aplicará también en el ámbito de las Administraciones públicas.", C: "No constituye norma básica del régimen estatutario de los funcionarios públicos.", D: "Solamente se aplicará en el ámbito de las Administraciones privadas." }, ans: "B" },
+      { id: 5, q: "Señala qué capítulo de la Ley 31/1995 de Prevención de Riesgos Laborales regula el conjunto de derechos y obligaciones:", options: { A: "Capítulo I.", B: "Capítulo V.", C: "Capítulo III.", D: "Capítulo II." }, ans: "C" },
+      { id: 6, q: "Señala qué capítulo de la Ley 31/1995 de Prevención de Riesgos Laborales regula los derechos de consulta y participación de los trabajadores:", options: { A: "Capítulo V.", B: "Capítulo I.", C: "Capítulo II.", D: "Capítulo IV." }, ans: "A" },
+      { id: 7, q: "En relación a los derechos de consulta y participación de los trabajadores, según la Ley 31/1995 de Prevención de Riesgos Laborales, señala la respuesta INCORRECTA:", options: { A: "La Ley atribuye a los Delegados de Prevención el ejercicio de las funciones especializadas en materia de prevención de riesgos en el trabajo.", B: "Dichos derechos tienen que ver con las cuestiones que afectan a la seguridad y salud en el trabajo.", C: "Junto a ello, el Comité de Seguridad y Salud, se configura como el órgano de encuentro entre representantes y empresario.", D: "Todas son incorrectas." }, ans: "D" },
+      { id: 8, q: "Señale qué artículos comprenden el Capítulo III de Derechos y Obligaciones de la Ley 31/1995 de Prevención de Riesgos Laborales:", options: { A: "Del artículo 14 al artículo 29.", B: "Del artículo 13 al artículo 29.", C: "Del artículo 14 al artículo 28.", D: "Del artículo 31 al artículo 40." }, ans: "A" },
+      { id: 9, q: "Señale qué artículos comprenden el Capítulo V de derechos de consulta y participación de los trabajadores de la Ley 31/1995 de Prevención de Riesgos Laborales:", options: { A: "Del artículo 14 al artículo 29.", B: "Del artículo 13 al artículo 29.", C: "Del artículo 31 al artículo 40.", D: "Del artículo 33 al artículo 40." }, ans: "D" },
+      { id: 10, q: "En relación con el artículo 14. Derecho a la protección frente a los riesgos laborales, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción INCORRECTA:", options: { A: "Los trabajadores tienen derecho a una protección eficaz en materia de seguridad y salud en el trabajo.", B: "En cumplimiento del deber de protección, el empresario deberá garantizar la seguridad y la salud de los trabajadores a su servicio en todos los aspectos relacionados con el trabajo.", C: "El coste de las medidas relativas a la seguridad y la salud en el trabajo deberá recaer sobre los trabajadores en algunos supuestos.", D: "El empresario deberá cumplir las obligaciones establecidas en la normativa sobre prevención de riesgos laborales." }, ans: "C" },
+      { id: 11, q: "Artículo 26. Protección de la maternidad, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción INCORRECTA:", options: { A: "La evaluación de los riesgos deberá comprender la determinación de la naturaleza, el grado y la duración de la exposición de las trabajadoras en situación de embarazo o parto reciente a agentes, procedimientos o condiciones de trabajo que puedan influir negativamente.", B: "Cuando la adaptación de las condiciones o del tiempo de trabajo no resultase posible o, a pesar de tal adaptación, las condiciones de un puesto de trabajo pudieran influir negativamente, ésta deberá desempeñar un puesto de trabajo o función diferente y compatible con su estado.", C: "Si dicho cambio de puesto no resultara técnica u objetivamente posible, podrá declararse el paso de la trabajadora afectada a la situación de suspensión definitiva del contrato por riesgo durante el embarazo.", D: "Las trabajadoras embarazadas tendrán derecho a ausentarse del trabajo, con derecho a remuneración, para la realización de exámenes prenatales y técnicas de preparación al parto, previo aviso." }, ans: "C" },
+      { id: 12, q: "Artículo 29. Obligaciones de los trabajadores en materia de prevención de riesgos, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción CORRECTA:", options: { A: "Los trabajadores deberán utilizar correctamente los medios y equipos de protección facilitados por el empresario, de acuerdo con las instrucciones recibidas de éste.", B: "Los trabajadores deberán cooperar con el empresario para que éste pueda garantizar unas condiciones de trabajo que sean seguras y no entrañen riesgos para la seguridad y la salud de los trabajadores.", C: "El incumplimiento por los trabajadores de las obligaciones en materia de prevención de riesgos a que se refieren los apartados anteriores tendrá la consideración de incumplimiento laboral.", D: "Todas las respuestas son correctas." }, ans: "D" },
+      { id: 13, q: "Artículo 33. Consulta de los trabajadores, de la Ley 31/1995 de Prevención de Riesgos Laborales. El empresario deberá consultar a los trabajadores, con la debida antelación, la adopción de las decisiones relativas a: Señale la opción CORRECTA:", options: { A: "La designación de los trabajadores encargados de las medidas de emergencia.", B: "El proyecto y la organización de la formación en materia de promoción de riesgos.", C: "La planificación y la organización del trabajo en la empresa y la introducción de nuevas tecnologías, en todo lo relacionado con las consecuencias que éstas pudieran tener en la comodidad de los trabajadores y el empresario.", D: "Todas las respuestas son correctas." }, ans: "A" },
+      { id: 14, q: "Los equipos de Atención Primaria de Salud:", options: { A: "Son un grupo de profesionales que realizan diversas funciones, con una metodología compartida y dirigida a un objetivo común.", B: "Tienen como objetivo principal la atención de los enfermos desde una perspectiva multidisciplinar y comunitaria.", C: "También tienen en cuenta aspectos sociales, económicos y culturales.", D: "Todas son correctas." }, ans: "D" },
+      { id: 15, q: "¿Qué artículo hace referencia a los Delegados de Prevención en la Ley 31/1995 de Prevención de Riesgos Laborales?", options: { A: "Artículo 36.", B: "Artículo 35.", C: "Artículo 39.", D: "Artículo 37." }, ans: "B" },
+      { id: 16, q: "¿Qué escalas se pueden utilizar para valorar el grado de independencia/dependencia en las AVD Básicas?", options: { A: "Escalas de Lawton y Brody.", B: "Escalas de Katz y Barthel.", C: "Escala Philadelphia Geriatic Centre.", D: "Todas son correctas." }, ans: "B" },
+      { id: 17, q: "Son funciones del Auxiliar de Enfermería en un Hospital;", options: { A: "Acogida y orientación de los enfermos.", B: "Auxiliar directamente al médico en las consultas externas.", C: "Administración de medicamentos por vía parenteral.", D: "Aplicación de tratamientos curativos de carácter no medicamentoso." }, ans: "A" },
+      { id: 18, q: "La estructura funcional en la que se van a desarrollar las actividades propias de la Atención Primaria es:", options: { A: "La zona básica de Salud.", B: "El área de Salud.", C: "El Centro de Salud.", D: "Todas las anteriores son ciertas." }, ans: "C" },
+      { id: 19, q: "Son necesidades en la Pirámide de Maslow...", options: { A: "Necesidades fisiológicas.", B: "Necesidades de seguridad.", C: "Necesidades sociales.", D: "Todas son correctas." }, ans: "D" },
+      { id: 20, q: "La prevención secundaria tiene como objetivo.", options: { A: "Conseguir que cuando la enfermedad o su secuela no puedan ser eliminadas completamente, causen el mínimo de incapacidad.", B: "Evitar los problemas de salud antes de que ocurran.", C: "Potenciar el nivel de salud de toda la población en su vida cotidiana.", D: "Diagnosticar y tratar de forma precoz para limitar el desarrollo de la dolencia y reducir el riesgo de recurrencia y secuelas." }, ans: "D" },
+      { id: 21, q: "En el Modelo de enfermería de Dorothea Orem, de los siguientes sistemas ¿Cuál pertenecería a su Sistema de Enfermería?", options: { A: "Sistemas de Enfermería parcialmente compensadores.", B: "Sistema de enfermería totalmente descompensador.", C: "Sistema de enfermería parcialmente descompensador.", D: "Sistema de enfermería de apoyo laboral." }, ans: "A" },
+      { id: 22, q: "Como norma general, La Zona Básica de Salud abarcará a una población comprendida entre:", options: { A: "Los 2.000 y los 15.000 habitantes.", B: "Los 3.000 y los 20.000 habitantes.", C: "Los 5.000 y los 25.000 habitantes.", D: "Los 10.000 y los 30.000 habitantes." }, ans: "C" },
+      { id: 23, q: "Según la descripción del modelo de Dorothea Orem, presenta su Teoría de enfermería del déficit de autocuidado como una teoría general basándose en otras teorías relacionadas. ¿Cuáles son? Señala la correcta.", options: { A: "Teoría del auto cuidado.", B: "Teoría del déficit del autocuidado.", C: "Teoría de sistemas de enfermería.", D: "Todas son correctas." }, ans: "D" },
+      { id: 24, q: "¿De quién depende funcionalmente el Equipo de Atención Primaria?", options: { A: "De un Coordinador Médico.", B: "Del director Médico del Centro Sanitario.", C: "Del Jefe Sanitario de la Zona.", D: "Del Director Técnico del Distrito Sanitario." }, ans: "A" },
+      { id: 25, q: "¿Cuál de los siguientes enunciados es un objetivo de la Atención Primaria de Salud?", options: { A: "Nuevos servicios.", B: "Educación Sanitaria de la población.", C: "Nuevos centros de Atención Primaria.", D: "Rehabilitación." }, ans: "B" },
+      { id: 26, q: "En la prevención de la carie dental, la información a la población escolar sobre la higiene bucal será una actuación de:", options: { A: "Prevención Primaria.", B: "Prevención secundaria.", C: "Prevención terciaria.", D: "Prevención cuaternaria." }, ans: "A" },
+      { id: 27, q: "La falta de higiene en el paciente puede provocar:", options: { A: "Suciedad en el cuerpo.", B: "Infecciones.", C: "Enfermedad.", D: "Todas son correctas." }, ans: "D" },
+      { id: 28, q: "Para hacer el baño en cama el Auxiliar de Enfermería debe:", options: { A: "Lavarse las manos previamente.", B: "El aseo se realiza en todo el cuerpo al mismo tiempo.", C: "No se retira la colcha.", D: "No se tapa al enfermo." }, ans: "A" },
+      { id: 29, q: "En el recién nacido, una vez se desprenda el cordón umbilical. Señala la correcta:", options: { A: "El baño se podrá realizar cada 2 días.", B: "El baño será diario, sumergiendo al niño en agua a 37°C.", C: "La duración del baño será de 2 minutos como máximo.", D: "Todas son correctas." }, ans: "B" },
+      { id: 30, q: "Dentro del material necesario para la higiene bucal en el enfermo consciente, se encuentra:", options: { A: "Cepillo y seda dental.", B: "Solución antiséptica.", C: "Batea.", D: "Todas son correctas." }, ans: "D" },
+      { id: 31, q: "La posición de Fowler es cuando:", options: { A: "El paciente está semisentado formando un ángulo de 45°, las piernas ligeramente flexionadas y los pies en flexión dorsal.", B: "Se acerca al paciente al lateral de la cama en Decúbito supino, de forma que la cabeza quede colgando fuera de la cama y los brazos extendidos a lo largo del cuerpo.", C: "Se coloca el paciente en el centro de la cama, con los brazos extendidos a lo largo del cuerpo.", D: "Ninguna de las respuestas anteriores es correcta." }, ans: "A" },
+      { id: 32, q: "Artículo 34. Derechos de participación y representación de, de la Ley 31/1995 de Prevención de Riesgos Laborales. Señale la opción CORRECTA:", options: { A: "Los trabajadores tienen derecho a participar en la empresa en las cuestiones relacionadas con la prevención de riesgos en el trabajo.", B: "En las empresas o centros de trabajo que cuenten con seis o más trabajadores, la participación de éstos se canalizará a través de sus representantes y de la representación especializada que se regula en este capítulo.", C: "A los Comités de Empresa, a los Delegados de Personal y a los representantes sindicales les corresponde la defensa de los intereses de los trabajadores en materia de prevención de riesgos en el trabajo.", D: "Todas las respuestas son correctas." }, ans: "D" },
+      { id: 33, q: "Una finalidad general de la higiene y aseo del paciente es:", options: { A: "Para la higiene en la parte posterior de su cuerpo se les debe colocar en prono.", B: "Estimular la circulación sanguínea.", C: "La temperatura adecuada del agua para el baño debe ser entre 33-35°C.", D: "En los pacientes tetrapléjicos, la higiene la realizan los familiares." }, ans: "B" },
+      { id: 34, q: "En el aseo de los pies:", options: { A: "Las uñas se recortan después del lavado.", B: "Se debe realizar con un máximo de 4 personas.", C: "Se debe hacer días alternos.", D: "Colocar al paciente de lateral." }, ans: "A" },
+      { id: 35, q: "La pieza de lencería que se puede utilizar para desplazar al paciente en la cama ¿se llama?:", options: { A: "Sábana encimera.", B: "Cubrecolchón.", C: "Entremetida.", D: "Sábana bajera." }, ans: "C" },
+      { id: 36, q: "En el Recién Nacido. Señala la correcta:", options: { A: "El baño de inmersión no se hace hasta que no se desprenda el cordón umbilical.", B: "El jabón ha de ser de pH alcalino.", C: "La temperatura del agua durante el baño debería ser de 33°C.", D: "Limpiarle al niño, los oídos y las fosas nasales con agua oxigenada." }, ans: "A" },
+      { id: 37, q: "Respecto a la higiene del cordón umbilical:", options: { A: "Aproximadamente se desprende a la semana o 10 días de vida.", B: "Se debe mantener limpio y seco en todo momento.", C: "Se debe lavar las manos antes de su cuidado.", D: "Todas son correctas." }, ans: "D" },
+      { id: 38, q: "En lo que respecta a la higiene del paciente inconsciente, el material necesario es:", options: { A: "Depresor lingual.", B: "Riñonera.", C: "Pinzas de Kocher.", D: "Todas son correctas." }, ans: "D" },
+      { id: 39, q: "En la higiene del paciente con politraumatismo y fracturas:", options: { A: "Realizar la higiene sin perder la alineación de las fracturas.", B: "En pacientes tetrapléjicos no se les debe girar en decúbito lateral, sino levantarlos en bloque para la higiene posterior.", C: "La férula en la que se apoya el miembro fraccionado no se retirará.", D: "Todas anteriores son correctas." }, ans: "D" },
+      { id: 40, q: "El colchón alternating se utiliza:", options: { A: "Para prevenir las úlceras de presión.", B: "En pacientes fracturados.", C: "Para enfermos pulmonares.", D: "Para enfermos renales." }, ans: "A" },
+      { id: 41, q: "¿Cómo se denomina el marco que posee la cama ortopédica de Judet cuya finalidad es la de sujetar las poleas?", options: { A: "Marco electrocircular.", B: "Marco de balkan.", C: "Marco de Judet.", D: "Marco de Stroms." }, ans: "B" },
+      { id: 42, q: "La cama más indicada para politraumatizados se denomina:", options: { A: "Ortopédica.", B: "Electrocircular.", C: "De levitación.", D: "Roto-test." }, ans: "B" },
+      { id: 43, q: "El abdomen se divide en 9 cuadrantes. ¿Cómo se llama el cuadrante medio central?", options: { A: "Hipocondrio.", B: "Vacío renal.", C: "Región iliaca derecha.", D: "Zona periumbilical." }, ans: "D" },
+      { id: 44, q: "El movimiento que implica un alejamiento del plano medio se denomina:", options: { A: "Abducción.", B: "Aducción.", C: "Inversión.", D: "Circunducción." }, ans: "A" },
+      { id: 45, q: "La temperatura ambiental recomendada para la unidad del paciente es, en grados centígrados:", options: { A: "30-32 grados.", B: "26-27 grados.", C: "20-22 grados.", D: "18-20 grados." }, ans: "C" },
+      { id: 46, q: "Para levantar a un paciente de 55kg tras un largo periodo de tiempo en la cama, y sentarlo en un sillón, ¿Qué indican los procedimientos como actuación recomendable?", options: { A: "Utilizar la grúa.", B: "Levantarlo en bandeja entre 4 personas.", C: "Sentarle en el lateral de la cama e inmediatamente colocarlo en el sillón para que no se caiga.", D: "Sentarle en el borde de la cama con sus piernas entre las nuestras y asegurarse de que no se marea antes de moverlo." }, ans: "D" },
+      { id: 47, q: "La posición intermedia entre el decúbito prono y el decúbito lateral se denomina:", options: { A: "Posición de Roser.", B: "Fowler.", C: "Decúbito supino.", D: "SIMS." }, ans: "D" },
+      { id: 48, q: "Una de las características de la cama hospitalaria es:", options: { A: "Dimensiones Estándar ancho: 110cm.", B: "Colocada perfectamente debajo de una ventana.", C: "Los colchones son generalmente duros.", D: "Accesible por sus 4 lados." }, ans: "C" },
+      { id: 49, q: "Señale la opción incorrecta en la técnica para hacer la cama ocupada.", options: { A: "Siempre que sea posible, se debe realizar entre 2 personas.", B: "Se debe preservar la intimidad del paciente en todo momento.", C: "Debemos favorecer las corrientes de aire durante la técnica.", D: "Preferiblemente se debe hacer con la cama en horizontal." }, ans: "C" },
+      { id: 50, q: "Las indicaciones más frecuentes para el uso de drenajes son: Señale la incorrecta.", options: { A: "Grandes quemados.", B: "Abscesos.", C: "Lesiones traumáticas.", D: "Tras una cirugía de gran resección." }, ans: "A" },
+      { id: 51, q: "Son complicaciones de un drenaje obstruido...", options: { A: "Molestias y dolor, infecciones, inflamación de la zona.", B: "Infecciones, líquidos, seroso, úlceras de presión.", C: "Líquido seroso, existencia de punto de sutura.", D: "Ausencia de líquido, desgarros." }, ans: "A" },
+      { id: 52, q: "Señale la opción incorrecta:", options: { A: "La posición Mahometana también se conoce como Genupectoral.", B: "La posición de Sims también se conoce como posición de seguridad.", C: "En la posición trendelenburg los pies están más cerca del suelo que de la cabeza.", D: "La posición de litotomía es la más utilizada para dar a luz." }, ans: "C" },
+      { id: 53, q: "A la hora de preparar al paciente para una exploración médica, tendremos en cuenta los siguientes aspectos excepto:", options: { A: "Cuidar la temperatura ambiente de la habitación donde se lleva a cabo.", B: "Informar previamente al paciente de que no se debe orinar horas antes de la exploración.", C: "Medir las constantes vitales antes de la exploración.", D: "Cubrir su cuerpo con una sábana." }, ans: "B" },
+      { id: 54, q: "Para la medición de la capacidad respiratoria de los pulmones, se utiliza:", options: { A: "Tensiómetro.", B: "Ecografía.", C: "PH-metría.", D: "Espirometría simple." }, ans: "D" },
+      { id: 55, q: "Las exploraciones radiológicas con contraste de la vejiga urinaria, se denominan:", options: { A: "Urinocultivo.", B: "Cistografía retrógrada.", C: "Tomografía axial computarizada.", D: "Gammagrafía." }, ans: "B" },
+      { id: 56, q: "Dentro de las necesidades básicas están:", options: { A: "Comer y beber adecuadamente.", B: "Dormir y descansar.", C: "Participar en actividades recreativas.", D: "Todas son correctas." }, ans: "D" },
+      { id: 57, q: "¿Cuál de los siguientes síntomas constituye una complicación post operatoria de la raquianestesia?:", options: { A: "Pirosis.", B: "Ingurgitación.", C: "Reflujo gastroesofágico.", D: "Cefaleas." }, ans: "D" },
+      { id: 58, q: "¿A qué temperatura debe estar el agua para la limpieza del instrumental quirúrgico?:", options: { A: "40-50 grados.", B: "30-40 grados.", C: "20-30 grados.", D: "10-30 grados." }, ans: "A" },
+      { id: 59, q: "La fase que antecede a la intervención y comienza con la preparación del paciente se denomina:", options: { A: "Preoperatorio.", B: "Transoperatorio u operatorio.", C: "Postoperatorio.", D: "Ninguna de las anteriores es correcta." }, ans: "A" },
+      { id: 60, q: "Señale la respuesta correcta. La técnica de rasurado:", options: { A: "Sólo se realiza en mujeres.", B: "Es imprescindible para los pacientes a los que se va a realizar una gastroscopia.", C: "Es muy importante para evitar el riesgo de infección en una herida quirúrgica.", D: "Se realiza días antes de la intervención." }, ans: "C" },
+      { id: 61, q: "Con respecto a los cuidados preoperatorios del paciente, señale
